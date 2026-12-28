@@ -113,6 +113,10 @@ main{max-width:1180px;margin:0 auto;padding:22px 16px 48px}
 .pe{display:block;width:100%;text-align:left;padding:8px 12px;min-height:44px;border:0;font-weight:500;line-height:1.3;background:var(--soft);color:var(--ink)}
 .pe b{font:700 19px/1.1 "Barlow Condensed",sans-serif;margin-right:8px;white-space:nowrap}.pe small{display:block;font-size:13px}
 .pe.antrenman{background:var(--ball);color:#14204f}.pe.mac{background:var(--blue);color:#fff}.pe.izin,.off{background:none;border:1.5px dashed var(--line);color:var(--mut)}
+.att{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}.att button b{min-width:22px}
+.box2{border:1px solid var(--line);border-radius:14px;overflow:hidden}.box2 .it:first-child{border-top:0}.box2 .nt{padding:10px 16px;border-top:1px solid var(--line);white-space:pre-wrap}
+.who2{display:flex;flex-wrap:wrap;gap:6px}.who2 span{padding:5px 10px;border-radius:8px;background:var(--blue);color:#fff;font-size:15px}.who2.no span{background:var(--soft);color:var(--mut)}
+@media(min-width:600px) and (max-width:999px){.pd{grid-template-columns:78px minmax(0,1fr) 44px!important}}
 .off{border-radius:10px;padding:9px 12px;min-height:44px;font-weight:500}
 @media(min-width:1000px){.prog{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;border:0}.pd{grid-template-columns:minmax(0,1fr) 44px;border:1px solid var(--line);border-radius:14px;padding:10px;align-content:start}.pd .es{grid-column:1/-1;order:3}.pe b{display:block}}
 .sess{border:1px solid var(--line);border-radius:16px;background:var(--card);overflow:hidden;margin-top:14px}
@@ -134,6 +138,31 @@ div.it{cursor:default}.it svg.th,.it .no{width:62px;height:62px;border-radius:9p
   <div id="g-list"></div>
   </div>
 </section>
+
+<style>
+#pl-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}#pl-bar .cta{margin-left:auto}#pl-end{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:center}#pl-end .err{width:100%}
+#sheet{color-scheme:light;--ink:#173b3d;--mut:#5b7378;--line:#9bcbc4;--card:#fff;--bg:#fff;--soft:#e5f4f1;--bad:#b3261e;--cta:#0d5b5b;--ctai:#fff;background:#fff;color:var(--ink);max-width:900px;margin:0 auto;border:1px solid var(--line);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.sh{background:#0d5b5b;color:#fff;padding:22px 24px 18px}.sh h2{font-size:clamp(28px,5vw,38px)}.sh p{display:flex;flex-wrap:wrap;gap:4px 20px;justify-content:space-between;margin-top:6px;font-size:15px}.sh span{font-weight:600}
+.sb{padding:16px 24px;display:grid;gap:14px}.sf{padding:0 24px 16px;font-size:13px;color:var(--mut)}
+#sheet small,#sheet label,#sheet h4{font:600 13px/1.3 Barlow,sans-serif;color:var(--mut)}#sheet h3{font-size:19px;color:#0d5b5b}#sheet h4{color:#0d5b5b;margin:0 0 4px}
+.me{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.me div p{border-bottom:1px solid var(--line);padding:4px 0 5px;font-weight:600}.hh{display:grid;gap:6px;margin-top:4px}
+.wa{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 16px}.wa>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 28px;margin-top:4px}
+.wa>div p{display:grid;grid-template-columns:12px minmax(0,1fr);align-items:center;border-bottom:1px solid var(--line);padding:5px 0}.wa>div p::before{content:"";width:6px;height:6px;border-radius:3px;background:#16a6a8}.wa .fr{white-space:pre-wrap;margin-top:4px}
+.pl{border:1px solid var(--line)}.pl h3{background:#ddf1ed;padding:7px 14px}.pl>button{margin:10px 14px 12px}.ro{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}.ro div{padding:9px 12px 12px;border-left:1px solid var(--line)}.ro div:first-child{border-left:0}
+.ro p{border-bottom:1px solid var(--line);padding:4px 0;line-height:1.25}.ro p b{font-weight:600}.rx{padding:8px 14px;border-top:1px solid var(--line);font-size:15px}
+.dr{border:1px solid var(--line);border-radius:12px;overflow:hidden;break-inside:avoid}.dh{background:var(--soft);display:flex;align-items:center;gap:12px;padding:8px 16px}.dh>b{font:700 19px/1 "Barlow Condensed",sans-serif;color:#0d5b5b;white-space:nowrap}
+.dh .nn{font-weight:600;flex:1}.dh .su{font-weight:600;color:var(--mut);font-size:14px;white-space:nowrap}.dh>input{flex:1}#sheet .dh label{display:flex;align-items:center;gap:8px;flex:none}.dh label input{width:76px;margin:0}
+.db{display:grid;grid-template-columns:clamp(128px,32%,220px) minmax(0,1fr);gap:16px;padding:14px 16px}.ct{position:relative;padding:0;border:0;border-radius:8px;background:#16a6a8;aspect-ratio:1/1.06;overflow:hidden;align-self:start}.ct svg{width:100%;height:100%;display:block}
+.ct span{position:absolute;left:6px;right:6px;bottom:6px;background:#0d5b5b;color:#fff;border-radius:7px;padding:6px 4px;font-size:14px;line-height:1.2}.ct .go{left:auto;width:40px;height:40px;padding:8px;border-radius:20px}.ct .go path{fill:#fff}
+.tx{display:grid;align-content:start;gap:6px}.tx .ln{white-space:pre-wrap;line-height:28px;min-height:112px;background:repeating-linear-gradient(transparent 0 27px,var(--line) 27px 28px)}.tx textarea{min-height:140px}.tx .oy{font-weight:600}
+.df{padding:0 16px 12px}.cl{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.att small{display:block;font-weight:400;font-size:13px;opacity:.85}
+@media(max-width:620px){.sh,.sb,.sf{padding-left:14px;padding-right:14px}.me{grid-template-columns:repeat(2,minmax(0,1fr))}.wa>div{grid-template-columns:minmax(0,1fr)}.ro{grid-template-columns:repeat(2,minmax(0,1fr))}.ro div{border-left:0;border-top:1px solid var(--line)}.dh{flex-wrap:wrap}.db{gap:12px;padding:12px}.dh>input{order:3;flex-basis:100%}#sheet .dh label{margin-left:auto}}
+@page{size:A4;margin:9mm 0}@page:first{margin-top:0}
+@media print{:root{color-scheme:light}body{background:#fff}header,#demo,.nop,#pl-bar,#pl-end,#toast,#login,dialog{display:none!important}main{padding:0!important;max-width:none}#sheet{border:0;max-width:none;font-size:13px;line-height:1.35}
+.sh{padding:18px 11mm 14px}.sh h2{font-size:28px}.sb{padding:10px 11mm;gap:9px}.sf{padding:0 11mm}.me,.wa>div{gap:2px 20px}.me{grid-template-columns:repeat(4,minmax(0,1fr))}.wa>div{grid-template-columns:repeat(2,minmax(0,1fr))}.ro{grid-template-columns:repeat(5,minmax(0,1fr))}.ro div{border-top:0;border-left:1px solid var(--line);padding:6px 9px 8px}
+.wa{padding:8px 14px}.wa>div p,.ro p{padding:2px 0}#sheet h3{font-size:15px}#sheet small,#sheet h4{font-size:11px}.dh{flex-wrap:nowrap;padding:5px 14px}.db{grid-template-columns:132px minmax(0,1fr);padding:9px 14px;gap:14px}.tx .ln{line-height:21px;min-height:84px;background:repeating-linear-gradient(transparent 0 20px,var(--line) 20px 21px)}}
+</style>
+<section id="v-pln" hidden><div id="pl-bar"></div><div id="sheet"></div><div id="pl-end"></div></section>
 
 <style>
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:14px;margin-top:16px}
@@ -163,7 +192,7 @@ div.it{cursor:default}.it svg.th,.it .no{width:62px;height:62px;border-radius:9p
 </style>
 <section id="v-ciz" hidden class="ed">
   <div class="bar row sp"><h2 id="e-title">Çizim</h2><div class="row">
-    <button class="sq" data-a="undo" id="e-undo" aria-label="Geri al"><svg class="ic" viewBox="0 0 24 24"><path d="M9 14L4 9L9 4M4 9H14A6 6 0 0 1 14 21H10"/></svg></button><button class="sq" data-a="redo" id="e-redo" aria-label="Yinele"><svg class="ic" viewBox="0 0 24 24"><path d="M15 14L20 9L15 4M20 9H10A6 6 0 0 0 10 21H14"/></svg></button><button data-a="play">Oynat</button><button class="cta" data-a="save" id="e-save">Kaydet</button></div></div>
+    <button class="sq" data-a="undo" id="e-undo" aria-label="Geri al"><svg class="ic" viewBox="0 0 24 24"><path d="M9 14L4 9L9 4M4 9H14A6 6 0 0 1 14 21H10"/></svg></button><button class="sq" data-a="redo" id="e-redo" aria-label="Yinele"><svg class="ic" viewBox="0 0 24 24"><path d="M15 14L20 9L15 4M20 9H10A6 6 0 0 0 10 21H14"/></svg></button><button data-a="backplan" id="e-bk" hidden>Geri</button><button data-a="play">Oynat</button><button class="cta" data-a="save" id="e-save">Kaydet</button></div></div>
   <div class="edL">
     <div class="seg" id="e-tools"></div>
     <div class="chips" style="width:100%"><button data-a="six">6'lı dizilim</button><button data-a="add" data-v="p">+ Oyuncu</button><button data-a="add" data-v="b">+ Top</button><button data-a="add" data-v="o">+ Rakip</button><button data-a="add" data-v="c">+ Antrenör</button><button data-a="add" data-v="k">+ Koni</button></div>
@@ -239,14 +268,12 @@ dialog::backdrop{background:#0a1030b8}
 dialog .in{padding:18px;display:grid;gap:14px}dialog .hd{display:flex;gap:10px;align-items:start;justify-content:space-between}dialog .hd button{flex:none}
 @media(max-width:640px){dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:18px 18px 0 0}}
 #pl svg.st{display:block;margin:0 auto;width:min(100%,calc(min(54vh,600px)*var(--r)));aspect-ratio:var(--r);border-radius:12px}#pl img{display:block;max-width:100%;max-height:56vh;margin:0 auto;border-radius:12px}
-.fi{border:1px solid var(--line);border-radius:12px;padding:10px;display:grid;gap:8px}.fi .r1{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:8px}
 .pick{display:grid;max-height:280px;overflow:auto;border:1px solid var(--line);border-radius:12px}.pick button{border:0;border-bottom:1px solid var(--line);border-radius:0;text-align:left;display:flex;gap:10px;justify-content:space-between;align-items:center;min-height:48px;background:none}
 #toast:not(:popover-open){display:none}
 #toast{position:fixed;z-index:20;inset:12px auto auto 50%;transform:translateX(-50%);pointer-events:none;background:var(--deep);color:#fff;border-radius:12px;padding:10px 10px 10px 16px;display:flex;gap:12px;align-items:center;width:max-content;max-width:92vw;border:1px solid #ffffff40;margin:0}
 #toast button{pointer-events:auto;min-height:36px;background:var(--ball);color:#14204f;border:0}
 </style>
 <dialog id="pl"><div class="in" id="pl-in"></div></dialog>
-<dialog id="se"><div class="in" id="se-in"></div></dialog>
 <dialog id="fm"><div class="in" id="fm-in"></div></dialog>
 <div id="toast" popover="manual" aria-live="polite"></div>
 <input type="file" id="bk-file" accept=".json,application/json" hidden>
@@ -435,7 +462,7 @@ const nowG=()=>{const t=iso(new Date());return t<BAS?BAS:t};
 const U={stm:"",sq:"",tab:"gun",mod:mem.get("antd-mod")==="icerik"?"icerik":"program",ptm:mem.get("antd-tid")||"",g:nowG(),tm:"",kat:"",q:"",tkm:"",tv:"sporcu",rng:"30",otm:""};
 const teams=()=>[...S.takim.values()].sort((a,b)=>(a.o??0)-(b.o??0));
 const tname=a=>S.takim.get(a.tid)?.n??a.tn??"Takım";
-const dkSum=a=>a.items.reduce((s,i)=>s+(Number(i.dk)||0),0);
+const dkSum=a=>a.items.reduce((s,i)=>s+(Number(i.dk)||0),0)||mins(a);
 const sessOf=f=>[...S.antrenman.values()].filter(f).sort((a,b)=>(a.g+(a.s||"99")).localeCompare(b.g+(b.s||"99")));
 const normA=o=>({id:String(o.id),ad:String(o.ad??"").slice(0,60),no:num(o.no,0,99,""),mv:MEVKI.includes(o.mv)?o.mv:"",boy:num(o.boy,100,240,""),kilo:num(o.kilo,20,180,""),tids:Array.isArray(o.tids)?o.tids.filter(x=>typeof x==="string"):o.tid?[String(o.tid)]:[]});
 const aths=f=>[...S.sporcu.values()].filter(f).sort((a,b)=>(a.no===""?999:a.no)-(b.no===""?999:b.no)||a.ad.localeCompare(b.ad,"tr"));
@@ -449,7 +476,7 @@ function rGun(){
   const mon=monday(U.g),today=iso(new Date()),pr=U.mod==="program";
   $("#g-ay").textContent=pr?weekName(mon):fmt(U.g,{month:"long",year:"numeric"});
   $("#g-prev").disabled=mon<=BAS;$("#g-today").textContent=today<BAS?"Başlangıç":"Bugün";
-  $("#g-mod").innerHTML=chip("mod","program",U.mod,"Haftalık program")+chip("mod","icerik",U.mod,"Antrenman içeriği");
+  $("#g-mod").innerHTML=chip("mod","program",U.mod,"Haftalık program")+chip("mod","icerik",U.mod,"Antrenman planları");
   $("#g-prog").hidden=!pr;$("#g-cont").hidden=pr;if(pr)return rProg(mon,today);
   $("#g-week").innerHTML=[0,1,2,3,4,5,6].map(i=>{const g=plus(mon,i),n=sessOf(a=>a.g===g&&(!U.tm||a.tid===U.tm)).length;
     return`<button data-a="day" data-v="${g}" aria-pressed="${g===U.g}" class="${g===today?"now":""}" aria-label="${fmt(g,{day:"numeric",month:"long",weekday:"long"})}, ${n} antrenman">${fmt(g,{weekday:"short"})}<b>${day(g).getDate()}</b><i>${"<s></s>".repeat(Math.min(4,n))}</i></button>`}).join("");
@@ -457,7 +484,7 @@ function rGun(){
   $("#g-day").textContent=fmt(U.g,{day:"numeric",month:"long",weekday:"long"});
   const L=sessOf(a=>a.g===U.g&&(!U.tm||a.tid===U.tm)),m=L.reduce((s,a)=>s+dkSum(a),0);
   $("#g-sum").textContent=L.length?`${L.length} antrenman${m?`, ${m} dakika`:""}`:"";
-  $("#g-list").innerHTML=L.length?L.map(sessHtml).join(""):`<div class="empty" style="margin-top:14px">${S.takim.size?`<h3>Bu güne antrenman yazılmamış</h3><p>Yaptırdığın drilleri süresiyle ekle. Kayıt bu günde ve takımın geçmişinde kalır.</p><button class="cta" data-a="newsess">Antrenman ekle</button>`:`<h3>Önce takımlarını ekle</h3><p>Antrenmanlar takım takım tutulur.</p><button class="cta" data-a="four">1. Lig, 2. Lig, Yıldız ve Küçük takımlarını ekle</button><button data-a="newteam">Başka bir takım yaz</button>`}</div>`;
+  $("#g-list").innerHTML=L.length?L.map(sessHtml).join(""):`<div class="empty" style="margin-top:14px">${S.takim.size?`<h3>Bu güne plan yazılmamış</h3><p>Isınmayı, oyuncuları ve drilleri plana yaz. Kayıt bu günde ve takımın geçmişinde kalır.</p><button class="cta" data-a="newsess">Antrenman ekle</button>`:`<h3>Önce takımlarını ekle</h3><p>Antrenmanlar takım takım tutulur.</p><button class="cta" data-a="four">1. Lig, 2. Lig, Yıldız ve Küçük takımlarını ekle</button><button data-a="newteam">Başka bir takım yaz</button>`}</div>`;
 }
 /* ---------- haftalık program ---------- */
 const TUR={antrenman:"Antrenman",mac:"Maç",yemek:"Yemek",izin:"İzin",diger:"Diğer"};
@@ -471,14 +498,15 @@ async function putProg(t,h,e){
   if(!e.length){await store.del("antrenman",id);S.program.delete(id);return}
   const o=normP({tk:t,h,e});await store.putMany([{kind:"antrenman",id,data:o}]);S.program.set(id,o);
 }
-const contOf=(t,g,x)=>sessOf(a=>a.tid===t&&a.g===g&&(!x.s||!a.s||a.s===x.s))[0];
+const contOf=(t,g,x)=>sessOf(a=>a.p===x.id)[0]||sessOf(a=>!a.p&&a.tid===t&&a.g===g&&(!x.s||!a.s||a.s===x.s))[0];
+const full=a=>!!a&&(a.items.length>0||!!a.not||a.h?.length>0),came=a=>Array.isArray(a?.k?.v)?a.k.v.length:null;
 function rProg(h,today){
   if(!S.takim.has(U.ptm))U.ptm=teams()[0]?.id||"";
   $("#p-teams").innerHTML=teams().map(t=>chip("ptm",t.id,U.ptm,t.n)).join("");
   if(!U.ptm)return $("#p-body").innerHTML=`<div class="empty" style="margin-top:14px"><h3>Önce takımlarını ekle</h3><p>Haftalık program her takım için ayrı yazılır.</p><button class="cta" data-a="four">1. Lig, 2. Lig, Yıldız ve Küçük takımlarını ekle</button><button data-a="newteam">Başka bir takım yaz</button></div>`;
   const E1=prog(U.ptm,h),n=k=>E1.filter(x=>x.t===k).length;
   $("#p-body").innerHTML=`<div class="row sp" style="margin-top:16px"><div><h3>${esc(S.takim.get(U.ptm).n)} haftalık programı</h3><p class="mut sm">${E1.length?[n("antrenman")&&n("antrenman")+" antrenman",n("mac")&&n("mac")+" maç"].filter(Boolean).join(", "):"Bu hafta henüz yazılmadı"}</p></div><div class="row">${E1.length?`<button class="txt bad" data-a="pclear">Haftayı temizle</button>`:srcs(h).length?`<button data-a="pcopy">Kopyala</button>`:""}<button class="cta" data-a="padd">Programa ekle</button></div></div>
-  <div class="prog">${GUN.map((w,i)=>{const g=plus(h,i),L=E1.filter(x=>x.g===i);return`<div class="pd ${g===today?"now":""}"><div class="dt"><b>${day(g).getDate()}</b>${w}</div><div class="es">${L.map(x=>{const c=x.t==="antrenman"&&contOf(U.ptm,g,x);return`<button class="pe ${x.t}" data-a="pedit" data-v="${esc(x.id)}">${x.s?`<b>${esc(x.s)}${x.b?" – "+esc(x.b):""}</b>`:""}${esc(x.n||TUR[x.t])}${x.t==="mac"&&x.n&&!/maç/i.test(x.n)?"<small>Maç</small>":""}${c?"<small>İçeriği yazıldı</small>":""}</button>`}).join("")||`<div class="off">${E1.length?"OFF":"Boş"}</div>`}</div><button class="plus" data-a="padd" data-v="${i}" aria-label="${w} gününe ekle">+</button></div>`}).join("")}</div>`;
+  <div class="prog">${GUN.map((w,i)=>{const g=plus(h,i),L=E1.filter(x=>x.g===i);return`<div class="pd ${g===today?"now":""}"><div class="dt"><b>${day(g).getDate()}</b>${w}</div><div class="es">${L.map(x=>{const c=x.t==="antrenman"&&contOf(U.ptm,g,x);return`<button class="pe ${x.t}" data-a="pedit" data-v="${esc(x.id)}">${x.s?`<b>${esc(x.s)}${x.b?" – "+esc(x.b):""}</b>`:""}${esc(x.n||TUR[x.t])}${x.t==="mac"&&x.n&&!/maç/i.test(x.n)?"<small>Maç</small>":""}${c&&(full(c)||came(c)!==null)?`<small>${[full(c)&&"Plan yazıldı",came(c)!==null&&came(c)+" sporcu katıldı"].filter(Boolean).join(", ")}</small>`:""}</button>`}).join("")||`<div class="off">${E1.length?"OFF":"Boş"}</div>`}</div><button class="plus" data-a="padd" data-v="${i}" aria-label="${w} gününe ekle">+</button></div>`}).join("")}</div>`;
 }
 const srcs=h=>[prog(U.ptm,plus(h,-7)).length&&{t:"Bu takımın geçen haftası",v:prog(U.ptm,plus(h,-7))},...teams().filter(t=>t.id!==U.ptm&&prog(t.id,h).length).map(t=>({t:`${t.n}, bu hafta`,v:prog(t.id,h)}))].filter(Boolean);
 function progForm(x,gun){
@@ -488,7 +516,7 @@ function progForm(x,gun){
   <b>${nw?"Hangi günler?":"Gün"}</b><div class="tp" id="k-g" style="grid-template-columns:repeat(auto-fit,minmax(132px,1fr))"></div>
   <div class="two" id="k-st"><label>Başlangıç<input id="k-s" type="time" value="${esc(x?.s||"")}"></label><label>Bitiş (isteğe bağlı)<input id="k-b" type="time" value="${esc(x?.b||"")}"></label></div>
   <label>Açıklama<input id="k-n" maxlength="80" value="${esc(x?.n||"")}" autocomplete="off"></label><div class="chips" id="k-h"></div>
-  <p class="err" id="k-e" aria-live="polite"></p><button class="cta" id="k-ok">Kaydet</button>${nw?"":`${x.t==="antrenman"?`<button id="k-c">${contOf(t,plus(h,x.g),x)?"Antrenman içeriğini aç":"Antrenman içeriğini yaz"}</button>`:""}<button class="bad" id="k-d">Programdan sil</button>`}`;
+  <p class="err" id="k-e" aria-live="polite"></p><button class="cta" id="k-ok">Kaydet</button>${nw?"":`<button class="bad" id="k-d">Programdan sil</button>`}`;
   const E1=m=>$("#k-e").textContent=m;
   const draw=()=>{
     $("#k-t").innerHTML=Object.entries(TUR).map(([k,v])=>`<button data-k="${k}" aria-pressed="${k===tur}">${v}</button>`).join("");
@@ -501,47 +529,112 @@ function progForm(x,gun){
   $("#k-ok").onclick=()=>{
     if(!G.size)return E1("En az bir gün seç.");const iz=tur==="izin",s=iz?"":$("#k-s").value,b=iz?"":$("#k-b").value,n=$("#k-n").value.trim();
     if(b&&!s)return E1("Bitiş yazdıysan başlangıcı da yaz.");if(b&&b<=s)return E1("Bitiş saati başlangıçtan sonra olmalı.");if((tur==="diger"||tur==="mac")&&!n&&!s)return E1("Saat ya da açıklama yaz.");
-    busy($("#k-ok"),async()=>{await putProg(t,h,[...prog(t,h).filter(y=>y.id!==x?.id),...[...G].map((g,i)=>({id:x&&!i?x.id:uid(),g,t:tur,s,b,n}))]);$("#fm").close();render();toast("Program kaydedildi.")},E1)};
-  if(!nw){$("#k-d").onclick=async()=>{const old=prog(t,h);try{await putProg(t,h,old.filter(y=>y.id!==x.id));$("#fm").close();render();undoP(t,h,old,"Programdan silindi.")}catch(e){E1(why(e))}};
-    if($("#k-c"))$("#k-c").onclick=()=>{const g=plus(h,x.g),c=contOf(t,g,x);$("#fm").close();U.g=g;if(c){U.mod="icerik";U.tm=t;render()}else sessForm({id:uid(),g,s:x.s,tid:t,items:[],not:""})}}
+    busy($("#k-ok"),async()=>{await putProg(t,h,[...prog(t,h).filter(y=>y.id!==x?.id),...[...G].map((g,i)=>({id:x&&!i?x.id:uid(),g,t:tur,s,b,n}))]);
+      if(x){const c=sessOf(a=>a.p===x.id)[0],w={g:plus(h,[...G][0]),s,b};if(c)await put("antrenman",{...clone(c),...w});if(F&&F.p===x.id)Object.assign(F,w)}$("#fm").close();render();toast("Program kaydedildi.")},E1)};
+  if(!nw){$("#k-d").onclick=async()=>{const old=prog(t,h);try{await putProg(t,h,old.filter(y=>y.id!==x.id));$("#fm").close();render();undoP(t,h,old,"Programdan silindi. Yazdığın plan duruyor.")}catch(e){E1(why(e))}};}
   open($("#fm"));
 }
+const itemRows=a=>a.items.map((i,n)=>{const c=drawing(i),h=c?.items?.length;return`<${h?`button data-a="playit" data-v="${esc(a.id)}" data-n="${n}"`:"div"} class="it">${h?thumb(c):`<span class="no"><svg class="ic" viewBox="0 0 24 24"><path d="M5 7H19M5 12H19M5 17H13"/></svg></span>`}<span><b>${esc(i.ad||`Drill ${n+1}`)}</b>${i.not?`<span class="mut sm cl">${esc(i.not)}</span>`:""}</span><span class="dk">${i.dk?esc(i.dk)+"′":""}</span></${h?"button":"div"}>`}).join("");
 const undoP=(t,h,old,m)=>toast(m,"Geri al",async()=>{try{await putProg(t,h,old);render()}catch(e){toast(why(e))}});
 
 function sessHtml(a){return`<article class="sess"><div class="top"><h3>${esc(tname(a))}</h3>${a.s?`<span>${esc(a.s)}</span>`:""}<span class="mut">${dkSum(a)?dkSum(a)+" dk":""}</span></div>
-${a.items.map((i,n)=>{const c=drawing(i),h=c?.items?.length;return`<${h?`button data-a="playit" data-v="${esc(a.id)}" data-n="${n}"`:"div"} class="it">${h?thumb(c):`<span class="no"><svg class="ic" viewBox="0 0 24 24"><path d="M5 7H19M5 12H19M5 17H13"/></svg></span>`}<span><b>${esc(i.ad)}</b>${i.not?`<span class="mut sm">${esc(i.not)}</span>`:""}</span><span class="dk">${i.dk?esc(i.dk)+"′":""}</span></${h?"button":"div"}>`}).join("")}
-${a.not?`<p class="nt">${esc(a.not)}</p>`:""}<div class="row"><button class="txt" data-a="editsess" data-v="${esc(a.id)}">Düzenle</button><button class="txt" data-a="copysess" data-v="${esc(a.id)}">Kopyala</button><button class="txt bad" data-a="delsess" data-v="${esc(a.id)}">Sil</button></div></article>`}
+${itemRows(a)||(a.not?"":`<p class="nt mut">${came(a)!==null?"":"Plan yazılmadı."}</p>`)}
+${a.not?`<p class="nt">${esc(a.not)}</p>`:""}${came(a)!==null?`<p class="nt mut">${came(a)} sporcu katıldı</p>`:""}<div class="row"><button class="txt" data-a="tropen" data-v="${esc(a.id)}">Planı aç</button><button class="txt" data-a="editsess" data-v="${esc(a.id)}">Düzenle</button><button class="txt" data-a="copysess" data-v="${esc(a.id)}">Kopyala</button><button class="txt bad" data-a="delsess" data-v="${esc(a.id)}">Sil</button></div></article>`}
 
-/* ---------- antrenman formu ---------- */
-let F=null;
-function sessForm(a){
+/* ---------- antrenman planı: kâğıttaki formun aynısı ---------- */
+const PL={id:null,edit:false,dirty:false};let F=null;
+const MG=[["Pasör","PASÖR"],["Pasör çaprazı","PASÖR ÇAPRAZI"],["Smaçör","SMAÇÖR"],["Orta oyuncu","ORTA OYUNCU"],["Libero","LİBERO"]];
+const mins=a=>{const f=s=>{const [h,m]=s.split(":");return h*60+ +m};return SAAT.test(a.s)&&SAAT.test(a.b)&&a.b>a.s?f(a.b)-f(a.s):0};
+const blank=()=>({u:uid(),ad:"",dk:"",not:"",oy:""});
+const used=i=>!!(String(i.ad||"").trim()||String(i.not||"").trim()||i.c||String(i.dk??"")!==""||String(i.oy||"").trim());
+const progOf=a=>a?.p&&prog(a.tid,monday(a.g)).find(e=>e.id===a.p);
+const fKeep=()=>{if(F){PL.dirty=true;mem.set("antd-sess",JSON.stringify(F))}};
+const TEAL="#16a6a8",FLOORT=FLOOR.replace(BLUE,TEAL);
+function planCourt(c){
+  if(!c?.items?.length)return`<svg viewBox="-20 -14 130 208" aria-hidden="true">${FLOORT}${LINES}</svg>`;
+  return thumb(c).replace('class="th"','').replace(FLOOR,FLOORT);
+}
+function planView(id){F=null;PL.id=id;PL.edit=false;PL.dirty=false;go("pln");scrollTo(0,0)}
+function planEdit(a,dirty){
   if(!S.takim.size){toast("Önce bir takım ekle.");go("tkm");return}
-  F=a;F.q="";$("#se-in").innerHTML=`<div class="hd"><h2>${S.antrenman.has(a.id)?"Antrenmanı düzenle":"Antrenman ekle"}</h2><button data-a="seclose">Vazgeç</button></div>
-  <label>Takım<select id="f-t">${teams().map(t=>`<option value="${esc(t.id)}" ${t.id===a.tid?"selected":""}>${esc(t.n)}</option>`).join("")}</select></label>
-  <div class="two"><label>Tarih<input id="f-g" type="date" min="${BAS}" value="${esc(a.g)}"></label><label>Saat<input id="f-s" type="time" value="${esc(a.s||"")}"></label></div>
-  <b>Yaptırdığın driller</b><div id="f-items" style="display:grid;gap:10px"></div>
-  <label>Drillerden ekle<input id="f-q" type="search" placeholder="Drill ara" autocomplete="off"></label><div class="pick" id="f-pick"></div>
-  <button data-a="fown">Listede yok, elle yaz</button>
-  <label>Antrenman notu<textarea id="f-n" maxlength="3000">${esc(a.not||"")}</textarea></label>
-  <p class="err" id="f-err" aria-live="polite"></p><button class="cta" data-a="fsave" id="f-save">Kaydet</button>`;
-  fItems();fPick();open($("#se"));
+  F=clone(a);F.h=Array.isArray(F.h)?F.h.slice(0,12):[];while(F.h.length<6)F.h.push("");F.an??=mem.get("antd-an")??"Samet Gümüş";F.b??="";F.s??="";F.not??="";
+  F.items=(F.items||[]).map(i=>({...blank(),...i,u:i.u||uid()}));if(!S.antrenman.has(F.id))while(F.items.length<4)F.items.push(blank());
+  PL.id=F.id;PL.edit=true;PL.dirty=false;if(dirty)fKeep();go("pln");scrollTo(0,0);
 }
-const fKeep=()=>{if(F&&$("#f-t"))mem.set("antd-sess",JSON.stringify({id:F.id,items:F.items,tid:$("#f-t").value,g:$("#f-g").value,s:$("#f-s").value,not:$("#f-n").value}))};
-function fItems(){fKeep();$("#f-items").innerHTML=F.items.length?F.items.map((i,n)=>`<div class="fi"><div class="r1"><input data-f="ad" data-n="${n}" value="${esc(i.ad)}" maxlength="80" placeholder="Drilin adı" aria-label="Drilin adı"><input data-f="dk" data-n="${n}" type="number" inputmode="numeric" min="0" max="300" value="${esc(i.dk??"")}" placeholder="dk" aria-label="Süre, dakika"></div><input data-f="not" data-n="${n}" value="${esc(i.not||"")}" maxlength="300" placeholder="Not" aria-label="Drill notu"><div class="row"><button data-a="fup" data-v="${n}" aria-label="Yukarı al" ${n?"":"disabled"}>↑</button><button data-a="fdn" data-v="${n}" aria-label="Aşağı al" ${n<F.items.length-1?"":"disabled"}>↓</button><button class="txt bad" data-a="fdel" data-v="${n}">Çıkar</button></div></div>`).join(""):`<p class="mut">Henüz drill eklemedin.</p>`}
-function fPick(){const q=low(F.q),L=drills().filter(d=>!q||low(d.ad+" "+d.kat).includes(q));
-  $("#f-pick").innerHTML=L.slice(0,60).map(d=>`<button data-a="fadd" data-v="${esc(d.id)}"><span>${esc(d.ad)}</span><span class="mut sm">${esc(d.kat)}</span></button>`).join("")||`<p class="mut" style="padding:12px">${S.drill.size?"Bu adla drill yok.":"Drill arşivin henüz boş."}</p>`}
-const snap=d=>({d:d.id,ad:d.ad,kat:d.kat,dk:d.dk??"",not:"",...(d.items.length?{c:{half:d.half,items:clone(d.items),steps:clone(d.steps)}}:{})});
-async function sessSave(){
-  const L=F.items.filter(i=>i.ad.trim()),g=$("#f-g").value;
-  if(!g)return $("#f-err").textContent="Tarihi seç.";
-  if(g<BAS&&!S.antrenman.has(F.id))return $("#f-err").textContent="Takvim 4 Ocak 2027 Pazartesi başlıyor. O günden sonrasını seç.";
-  if(!L.length&&!$("#f-n").value.trim())return $("#f-err").textContent="En az bir drill ya da not yaz.";
-  const tid=$("#f-t").value,a={id:F.id,g,s:$("#f-s").value,tid,tn:S.takim.get(tid)?.n||"",items:L.map(i=>({...i,ad:i.ad.trim(),dk:i.dk===""?"":num(i.dk,0,300,"")})),not:$("#f-n").value.trim()};
-  await busy($("#f-save"),async()=>{await put("antrenman",a);F=null;mem.del("antd-sess");$("#se").close();U.g=a.g;if(U.tm&&U.tm!==tid)U.tm="";setMod("icerik");go("gun");toast("Antrenman kaydedildi.")},m=>$("#f-err").textContent=m);
+const nm=o=>`${o.no===""||o.no==null?"":`<b>${esc(o.no)}</b> `}${esc(o.ad)}`;
+function roster(k){
+  const V=k?.v||[],pos=o=>o.mv??S.sporcu.get(o.id)?.mv??"",R=V.filter(o=>!MG.some(m=>m[0]===pos(o)));
+  return`<div class="ro">${MG.map(([m,t])=>{const L=V.filter(o=>pos(o)===m);return`<div><h4>${t}</h4>${L.map(o=>`<p>${nm(o)}</p>`).join("")||"<p>&nbsp;</p><p>&nbsp;</p>"}</div>`}).join("")}</div>${R.length?`<p class="rx">Mevkisi yazılmamış: ${R.map(nm).join(", ")}</p>`:""}${k?.y?.length&&!PL.edit?`<p class="rx nop">Katılmayan: ${k.y.map(nm).join(", ")}</p>`:""}`;
 }
+function rPln(){
+  const a=PL.edit?F:S.antrenman.get(PL.id),ed=PL.edit;if(!a)return go("gun");
+  const px=progOf(a),v=(p,x)=>`data-p="${p}" value="${esc(x??"")}"`,wi=(a.h||[]).filter(x=>String(x).trim());
+  $("#pl-bar").innerHTML=ed?`<button data-a="pcancel">Vazgeç</button>${px?`<button data-a="pprog">Yeri ve saati değiştir</button>`:""}<button class="cta" data-a="psave" id="ps1">Planı kaydet</button>`
+    :`<button data-a="tab" data-v="gun">Geri</button>${px?`<button data-a="pprog">Yeri ve saati değiştir</button>`:""}<button data-a="print">Yazdır / PDF</button><button class="cta" data-a="editsess" data-v="${esc(a.id)}">Düzenle</button>`;
+  const meta=ed?`<label>TARİH<input id="p-g" type="date" min="${BAS}" ${v("g",a.g)}></label><label>TAKIM<select id="p-tid" data-p="tid">${teams().map(t=>`<option value="${esc(t.id)}" ${t.id===a.tid?"selected":""}>${esc(t.n)}</option>`).join("")}</select></label><label>ANTRENÖR<input id="p-an" maxlength="60" ${v("an",a.an)}></label><label>SAAT<span class="hh"><input id="p-s" type="time" aria-label="Başlangıç" ${v("s",a.s)}><input id="p-b" type="time" aria-label="Bitiş" ${v("b",a.b)}></span></label>`
+    :[["TARİH",fmt(a.g,{day:"numeric",month:"long",year:"numeric",weekday:"long"})],["TAKIM",S.takim.get(a.tid)?.n??a.tn],["ANTRENÖR",a.an],["SAAT",[a.s,a.b].filter(Boolean).join(" – ")]].map(([l,x])=>`<div><small>${l}</small><p>${esc(x||"")||"&nbsp;"}</p></div>`).join("");
+  const warm=ed?`<section class="wa"><h3>HAZIRLIK VE ISINMA</h3><div>${a.h.map((x,i)=>`<p><input id="p-h${i}" maxlength="120" aria-label="Isınma ${i+1}. satır" ${v("h."+i,x)}></p>`).join("")}</div></section>`
+    :wi.length?`<section class="wa"><h3>HAZIRLIK VE ISINMA</h3><div>${wi.map(x=>`<p>${esc(x)}</p>`).join("")}</div></section>`:"";
+  const n=came(a),pl=`<section class="pl"><h3>OYUNCU LİSTESİ${n?` (${n})`:""}</h3>${n||ed?roster(a.k):""}<button class="nop" data-a="patt">${n!==null?"Oyuncuları değiştir":"Oyuncuları seç"}</button></section>`;
+  const dr=a.items.map((i,k)=>{const h=!!i.c?.items?.length||(!ed&&!!drawing(i)?.items?.length),c=drawing(i);
+    return`<article class="dr"><div class="dh"><b>DRILL ${k+1}</b>${ed?`<input id="p-a${i.u}" placeholder="Drilin adı" aria-label="Drilin adı" maxlength="80" ${v(`items.${k}.ad`,i.ad)}><label>SÜRE<input id="p-d${i.u}" type="number" inputmode="numeric" min="0" max="300" placeholder="dk" ${v(`items.${k}.dk`,i.dk)}></label>`:`<span class="nn">${esc(i.ad)}</span><span class="su">${String(i.dk??"")!==""?`SÜRE: ${esc(i.dk)} dk`:""}</span>`}</div>
+    <div class="db"><button class="ct" ${ed?`data-a="pcourt" data-n="${k}"`:h?`data-a="playit" data-v="${esc(a.id)}" data-n="${k}"`:`data-a="relink" data-v="${esc(a.id)}" data-n="${k}"`} aria-label="${h?(ed?"Çizimi değiştir":"Animasyonu oynat"):"Çizim ekle"}">${planCourt(c)}<span class="nop ${h&&!ed?"go":""}">${h?(ed?"Çizimi değiştir":'<svg viewBox="0 0 24 24"><path d="M8 5L19 12L8 19Z"/></svg>'):"Çizim ekle"}</span></button>
+    <div class="tx"><small>AÇIKLAMA</small>${ed?`<textarea id="p-n${i.u}" data-p="items.${k}.not" maxlength="3000" aria-label="Açıklama">${esc(i.not)}</textarea><label class="oy">OYUNCU<input id="p-o${i.u}" maxlength="60" placeholder="Örneğin: 12" ${v(`items.${k}.oy`,i.oy)}></label>`:`<p class="ln">${esc(i.not||"")}</p>${i.oy?`<p class="oy">OYUNCU: ${esc(i.oy)}</p>`:""}`}</div></div>
+    ${ed?`<div class="row df"><button data-a="parch" data-n="${k}">Arşivden seç</button><button data-a="pup" data-n="${k}" aria-label="Yukarı al" ${k?"":"disabled"}>↑</button><button data-a="pdn" data-n="${k}" aria-label="Aşağı al" ${k<a.items.length-1?"":"disabled"}>↓</button><button class="txt bad" data-a="pdel" data-n="${k}">Çıkar</button></div>`:""}</article>`}).join("");
+  $("#sheet").innerHTML=`<div class="sh"><h2>GÜNLÜK VOLEYBOL PLANI</h2><p>ANTRENMAN • DRILL • SAHA NOTLARI${px?.n?`<span>${esc(px.n)}</span>`:""}</p></div>
+  <div class="sb"><div class="me">${meta}</div>${warm}${pl}${dr}${ed?`<button data-a="pnew">Drill ekle</button><label class="ntl">NOT<textarea id="p-not" data-p="not" maxlength="3000">${esc(a.not||"")}</textarea></label>`:a.not?`<section class="wa"><h3>NOT</h3><p class="fr">${esc(a.not)}</p></section>`:""}</div><p class="sf">TVF SPOR LİSESİ • ANTRENMAN PLANLAMA FORMU</p>`;
+  $("#pl-end").innerHTML=ed?`<p class="err" id="p-err" aria-live="polite"></p><button class="cta" data-a="psave" id="ps2">Planı kaydet</button>`:`<button class="txt" data-a="copysess" data-v="${esc(a.id)}">Başka güne kopyala</button><button class="txt bad" data-a="delplan" data-v="${esc(a.id)}">Planı sil</button>`;
+}
+function planCheck(){
+  if(!F.g)return"Tarihi seç.";if(F.g<BAS&&!S.antrenman.has(F.id))return"Takvim 4 Ocak 2027 Pazartesi başlıyor. O günden sonrasını seç.";
+  if(F.s&&F.b&&F.b<=F.s)return"Bitiş saati başlangıçtan sonra olmalı.";return""}
+const planEmpty=()=>!F.items.some(used)&&!F.h.some(x=>x.trim())&&!F.not.trim()&&!F.k;
+async function planSave(){
+  const r={id:F.id,g:F.g,s:F.s||"",b:F.b||"",tid:F.tid,tn:S.takim.get(F.tid)?.n||F.tn||"",an:String(F.an||"").trim(),h:F.h.map(x=>x.trim()).filter(Boolean),items:F.items.filter(used).map(i=>({...i,ad:String(i.ad).trim(),not:String(i.not).trim(),oy:String(i.oy).trim(),dk:i.dk===""?"":num(i.dk,0,300,"")})),not:F.not.trim()};
+  if(F.p)r.p=F.p;if(F.k)r.k=F.k;await put("antrenman",r);mem.set("antd-an",r.an);mem.del("antd-sess");PL.dirty=false;
+}
+/* oyuncu seçimi */
+function attForm(){
+  const a=PL.edit?F:S.antrenman.get(PL.id),t=a.tid,old=a.k,team=aths(s=>s.tids.includes(t)),was=new Set((old?.v||[]).map(o=>o.id));
+  const gone=(old?.v||[]).filter(o=>!S.sporcu.has(o.id)),rest=aths(s=>!s.tids.includes(t)),P=new Set(was);
+  const btn=s=>`<button type="button" data-s="${esc(s.id)}" aria-pressed="${P.has(s.id)}"><span>${nm(s)}${s.mv?`<small>${esc(s.mv)}</small>`:""}</span></button>`;
+  $("#fm-in").innerHTML=`<div class="hd"><div><h2>Kimler katıldı?</h2><p class="mut" id="y-c"></p></div><button data-a="fmclose">Vazgeç</button></div>
+  ${team.length?`<div class="row"><button id="y-all">Hepsini seç</button><button class="txt" id="y-none">Seçimi temizle</button></div><div class="tp att">${team.map(btn).join("")}</div>`:`<p>${esc(S.takim.get(t)?.n||"Bu")} takımında kayıtlı sporcu yok. Sporcular bölümünden bu takıma sporcu ekle.</p>`}
+  ${rest.length?`<details ${rest.some(s=>P.has(s.id))?"open":""}><summary style="cursor:pointer;min-height:44px;padding:10px 0;font-weight:600">Başka takımdan katılan var</summary><div class="tp att">${rest.map(btn).join("")}</div></details>`:""}
+  <p class="err" id="y-e" aria-live="polite"></p>${team.length||rest.length?`<button class="cta" id="y-s">Tamam</button>`:""}`;
+  const cnt=()=>$("#y-c").textContent=`${P.size} sporcu seçili`,sync=()=>{$("#fm-in").querySelectorAll("[data-s]").forEach(b=>b.setAttribute("aria-pressed",P.has(b.dataset.s)));cnt()};cnt();
+  $("#fm-in").onclick=e=>{const b=e.target.closest("[data-s]");if(!b)return;const k=b.dataset.s;P.has(k)?P.delete(k):P.add(k);b.setAttribute("aria-pressed",P.has(k));cnt()};
+  if($("#y-all")){$("#y-all").onclick=()=>{team.forEach(s=>P.add(s.id));sync()};$("#y-none").onclick=()=>{P.clear();sync()}}
+  if($("#y-s"))$("#y-s").onclick=()=>busy($("#y-s"),async()=>{
+    const m=s=>({id:s.id,ad:s.ad,no:s.no,mv:s.mv}),k={v:[...[...team,...rest].filter(s=>P.has(s.id)).map(m),...gone.filter(s=>P.has(s.id))],y:team.filter(s=>!P.has(s.id)).map(m)};
+    if(PL.edit){F.k=k;fKeep()}else await put("antrenman",{...clone(a),k});$("#fm").close();rPln()},m=>$("#y-e").textContent=m);
+  open($("#fm"));$("#fm").scrollTop=0;
+}
+/* arşivden drill seçme */
+function pickDrill(){return new Promise(res=>{
+  const d=$("#fm");let v=null;$("#fm-in").innerHTML=`<div class="hd"><h2>Drill seç</h2><button data-a="fmclose">Vazgeç</button></div><input id="k-q" type="search" placeholder="Drill ara" aria-label="Drill ara"><div id="k-l"></div>`;
+  const all=drills(),draw=()=>{const q=low($("#k-q").value),L=all.filter(x=>!q||low(x.ad+" "+x.kat+" "+x.not).includes(q));$("#k-l").innerHTML=L.length?`<div class="cards" style="margin:0">${L.map(x=>card(x,"none")).join("")}</div>`:`<p class="mut">${all.length?"Bu adla drill yok.":"Drill arşivin henüz boş. Çizim ekleyerek ya da Driller bölümünden ekleyebilirsin."}</p>`};
+  draw();$("#k-q").oninput=draw;$("#fm-in").onclick=e=>{const b=e.target.closest("[data-a=none]");if(b){v=S.drill.get(b.dataset.v);d.close()}};
+  d.addEventListener("close",()=>{$("#fm-in").onclick=null;res(v)},{once:true});open(d)})}
+async function planDraw(k){
+  /* plandaki drili çizim ekranında aç; kaydedince plana geri dönülür */
+  const i=F.items[k],m=planCheck();if(m)return toast(m);
+  if(!String(i.ad).trim())i.ad=`Drill ${k+1}`;
+  try{await planSave()}catch(e){return toast(why(e))}
+  const base=i.d&&S.drill.get(i.d),c=drawing(i)||{};
+  await edit({...(base?clone(base):{}),id:base?.id||uid(),ad:i.ad,kat:base?.kat||i.kat||"Diğer",not:i.not||"",dk:i.dk,half:c.half??false,items:c.items||[],steps:c.steps||[]},{a:F.id,u:i.u});
+}
+async function linkDraw(d){
+  const L=E.link,upd=i=>{Object.assign(i,{d:d.id,ad:d.ad,kat:d.kat,c:{half:d.half,items:clone(d.items),steps:clone(d.steps)}});if(!String(i.not||"").trim())i.not=d.not;if(String(i.dk??"")==="")i.dk=d.dk;return i};
+  if(!(F&&F.id===L.a)){const a=S.antrenman.get(L.a);if(!a)return false;planEdit(a)}
+  const i=F.items.find(x=>x.u===L.u);i?upd(i):F.items.push(upd({...blank(),u:L.u}));
+  await planSave();PL.id=F.id;PL.edit=true;return true;
+}
+
+const snap=d=>({d:d.id,ad:d.ad,kat:d.kat,dk:d.dk??"",not:d.not||"",...(d.items.length?{c:{half:d.half,items:clone(d.items),steps:clone(d.steps)}}:{})});
 async function busy(b,fn,bad=toast){const t=b.textContent;b.disabled=true;b.textContent="Kaydediliyor…";try{await fn()}catch(e){bad(why(e))}finally{b.disabled=false;b.textContent=t}}
 const setMod=v=>{U.mod=v;mem.set("antd-mod",v)};
-const newSess=(items,t)=>{const tid=[t,U.tm,mem.get("antd-tid"),teams()[0]?.id].find(k=>S.takim.has(k)),x=tid&&prog(tid,monday(U.g)).find(e=>e.t==="antrenman"&&e.s&&plus(monday(U.g),e.g)===U.g&&!contOf(tid,U.g,e));return{id:uid(),g:U.g,s:x?.s||"",tid,items,not:""}};
+const newSess=(items,t)=>{const tid=[t,U.tm,mem.get("antd-tid"),teams()[0]?.id].find(k=>S.takim.has(k)),x=tid&&prog(tid,monday(U.g)).find(e=>e.t==="antrenman"&&e.s&&plus(monday(U.g),e.g)===U.g&&!contOf(tid,U.g,e));return{id:uid(),g:U.g,s:x?.s||"",b:x?.b||"",tid,items,not:"",...(x?{p:x.id}:{})}};
 
 /* ---------- driller ---------- */
 const drills=()=>[...S.drill.values()].sort((a,b)=>a.ad.localeCompare(b.ad,"tr"));
@@ -564,7 +657,7 @@ function detail(d,o={}){
   ${d.foto&&mine?`<button data-a="pfoto" data-v="${esc(d.id)}" id="p-f">Kâğıt çizimini göster</button>`:""}
   ${d.not?`<p style="white-space:pre-wrap">${esc(d.not)}</p>`:""}
   ${u?.n?`<p class="mut">${u.n} antrenmanda yaptırdın, en son ${fmt(u.last.g,{day:"numeric",month:"long",year:"numeric"})} (${esc(tname(u.last))}).</p>`:""}
-  ${mine?`<button class="cta" data-a="dtosess" data-v="${esc(d.id)}">Antrenmana ekle</button><div class="row"><button data-a="editd" data-v="${esc(d.id)}">Bilgileri düzenle</button><button data-a="drawd" data-v="${esc(d.id)}">${h?"Çizimi düzenle":"Çizim ekle"}</button><button data-a="dupd" data-v="${esc(d.id)}">Kopyala</button><button class="bad" data-a="deld" data-v="${esc(d.id)}">Sil</button></div>`:o.ex?`<button class="cta" data-a="takex" data-v="${esc(d.id)}">Arşivime ekle</button>`:""}`;
+  ${mine?`<button class="cta" data-a="dtosess" data-v="${esc(d.id)}">Antrenmana ekle</button><div class="row"><button data-a="editd" data-v="${esc(d.id)}">Bilgileri düzenle</button><button data-a="drawd" data-v="${esc(d.id)}">${h?"Çizimi düzenle":"Çizim ekle"}</button><button data-a="dupd" data-v="${esc(d.id)}">Kopyala</button><button class="bad" data-a="deld" data-v="${esc(d.id)}">Sil</button></div>`:o.re?`<button data-a="relink" data-v="${esc(o.re[0])}" data-n="${o.re[1]}">Çizimi düzenle</button>`:o.ex?`<button class="cta" data-a="takex" data-v="${esc(d.id)}">Arşivime ekle</button>`:""}`;
   if(h){let sp=0;const SP=[[1,"1x"],[.5,"0,5x"],[.25,"0,25x"]];
     H=animate($("#p-svg"),d,(f,i,run)=>{$("#p-r").value=f*1000;const n=(d.steps.length>1?`${i+1}. `:"")+(d.steps[i].n||(d.steps.length>1?"adım":""));if($("#p-n").textContent!==n)$("#p-n").textContent=n;$("#p-t").textContent=run?"Durdur":"Oynat"});
     H.next=()=>{sp=(sp+1)%SP.length;H.speed(SP[sp][0]);$("#p-sp").textContent=SP[sp][1]};
@@ -607,7 +700,7 @@ function rCiz(all=true){
   const s=E.sel&&posAt(d,E.sel,E.i);
   g.innerHTML=FLOOR+ph+LINES+(E.i?stepPaths(d,E.i-1,.28):"")+ghosts+stepPaths(d,E.i,1)+(s?`<circle cx="${s[0]}" cy="${s[1]}" r="11.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="3 2"/>`:"")+itemsSvg(d,E.i)+(E.live?pathSvg(E.live.p,E.live.b,1):"")+(d.items.length||E.foto?"":`<text x="45" y="${d.half?150:152}" text-anchor="middle" font-family="Barlow,sans-serif" font-weight="600" font-size="7" fill="#fff">Yukarıdan oyuncu ve top ekle</text>`);
   if(!all)return;
-  $("#e-title").textContent=S.drill.has(d.id)?"Çizimi düzenle":"Yeni çizim";
+  $("#e-bk").hidden=!E.link;$("#e-save").textContent=E.link?"Plana ekle":"Kaydet";$("#e-title").textContent=E.link?"Plan için çizim":S.drill.has(d.id)?"Çizimi düzenle":"Yeni çizim";
   $("#e-tools").innerHTML=[["move","Taşı"],["run","Koşu çiz"],["ball","Top çiz"],["del","Sil"],...(E.foto?[["foto","Hizala"]]:[])].map(t=>chip("tool",t[0],E.tool,t[1])).join("");
   $("#e-hint").textContent=HINT[E.tool];
   $("#e-undo").disabled=!E.his.length;$("#e-redo").disabled=!E.fut.length;
@@ -674,9 +767,9 @@ function addItem(k){
   else if(k==="c"){x=45+n*18;y=99;t="A"}else if(k==="b"){x=56+n*11;y=130}else{x=20+(n%5)*14;y=135}
   const o={id:uid(),k,t,x:Math.min(104,x),y};d.items.push(o);E.sel=null;if(E.tool==="del")E.tool="move";rCiz();
 }
-async function edit(d){
+async function edit(d,link=null){
   if(E.dirty&&E.d.id!==d.id){const v=await choose("Kaydedilmemiş çizim var",E.d.ad||"Adsız çizim",[{t:"Önce onu aç",v:"stay",c:"cta"},{t:"Kaydetmeden devam et",v:"go",c:"bad"}]);if(v!=="go"){if(v)go("ciz");return}}
-  Object.assign(E,{d:clean(clone(d)),i:0,tool:d.items?.length?"move":"move",sel:null,his:[],fut:[],foto:null,fdirty:false,dirty:false,live:null});go("ciz");scrollTo(0,0);await photoLoad();
+  Object.assign(E,{d:clean(clone(d)),i:0,tool:d.items?.length?"move":"move",sel:null,his:[],fut:[],foto:null,fdirty:false,dirty:false,live:null,link});go("ciz");scrollTo(0,0);await photoLoad();
 }
 async function photoLoad(){const id=E.d.id;if(!E.d.foto)return;try{const f=await store.one("foto",id);if(E.d.id===id&&!E.fdirty&&f?.src){E.foto=safeImg(f.src);E.op=.35;if(U.tab==="ciz")rCiz()}}catch(e){toast(why(e))}}
 const safeImg=s=>/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(s||"")?s:null;
@@ -686,7 +779,8 @@ async function saveDraw(){
   await busy($("#e-save"),async()=>{
     d.t0??=Date.now();if(E.fdirty){if(E.foto)d.foto=true;else{delete d.foto;delete d.ph}}
     if(E.fdirty){if(E.foto)await store.putMany([{kind:"foto",id:d.id,data:{src:E.foto}}]);else await store.del("foto",d.id);E.fdirty=false}
-    await put("drill",clone(d));E.dirty=false;rCiz();toast("Drill kaydedildi.","Drillere git",()=>go("drl"))});
+    await put("drill",clone(d));E.dirty=false;draftSave();if(E.link&&await linkDraw(d)){E.link=null;go("pln");toast("Çizim plana eklendi.");return}E.link=null;rCiz();toast("Drill kaydedildi.","Drillere git",()=>go("drl"))});
+  rCiz();
 }
 async function readPhoto(f){
   try{const im=await createImageBitmap(f,{imageOrientation:"from-image"}),k=Math.min(1,1200/Math.max(im.width,im.height)),c=document.createElement("canvas");
@@ -707,7 +801,7 @@ function rTkm(){
   let h=`<div class="row sp"><h3 style="font-size:28px">${esc(t.n)}</h3><div class="row"><button class="txt" data-a="renteam">Adını değiştir</button><button class="txt bad" data-a="delteam">Takımı sil</button></div></div>
   <div class="seg" style="margin:12px 0;max-width:460px">${chip("tv","sporcu",U.tv,`Sporcular (${A.length})`)}${chip("tv","gecmis",U.tv,`Antrenmanlar (${L.length})`)}</div>`;
   if(U.tv==="sporcu")h+=`<button class="cta" data-a="fill">Bu takıma sporcu ekle</button>`+(A.length?`${av("boy")?`<p class="mut" style="margin-top:12px">Ortalama boy ${av("boy")} cm${av("kilo")?`, ortalama kilo ${av("kilo")} kg`:""}</p>`:""}<table><thead><tr><th>No</th><th>Sporcu</th><th class="n">Boy</th><th class="n">Kilo</th></tr></thead><tbody>${A.map(s=>`<tr><td class="f">${esc(s.no)}</td><td><button data-a="editath" data-v="${esc(s.id)}">${esc(s.ad)}</button><div class="mut sm">${esc(s.mv)}</div></td><td class="n">${s.boy?esc(s.boy):"–"}</td><td class="n">${s.kilo?esc(s.kilo):"–"}</td></tr>`).join("")}</tbody></table>`:`<p class="mut" style="padding:18px 0">Bu takımda henüz sporcu yok.</p>`);
-  else h+=`<button class="cta" data-a="teamsess">Antrenman ekle</button><div style="margin-top:14px">${L.slice(0,U.more||60).map(a=>`<button class="his" data-a="goday" data-v="${esc(a.g)}"><span class="d">${day(a.g).getDate()}<small>${fmt(a.g,{month:"short"})} ${a.g.slice(0,4)}</small></span><span>${esc(a.items.map(i=>i.ad).join(", ")||a.not.slice(0,90))}</span><span class="mut">${dkSum(a)?dkSum(a)+" dk":""}</span></button>`).join("")||`<p class="mut">Bu takıma henüz antrenman yazmadın.</p>`}</div>${L.length>(U.more||60)?`<button data-a="more">Daha eskileri göster</button>`:""}`;
+  else h+=`<button class="cta" data-a="teamsess">Antrenman ekle</button><div style="margin-top:14px">${L.slice(0,U.more||60).map(a=>`<button class="his" data-a="goday" data-v="${esc(a.g)}"><span class="d">${day(a.g).getDate()}<small>${fmt(a.g,{month:"short"})} ${a.g.slice(0,4)}</small></span><span>${esc(a.items.map(i=>i.ad).filter(Boolean).join(", ")||(a.h||[]).join(", ")||a.not.slice(0,90)||"Plan yazılmadı")}</span><span class="mut">${dkSum(a)?dkSum(a)+" dk":""}</span></button>`).join("")||`<p class="mut">Bu takıma henüz antrenman yazmadın.</p>`}</div>${L.length>(U.more||60)?`<button data-a="more">Daha eskileri göster</button>`:""}`;
   $("#t-body").innerHTML=h;
 }
 function teamForm(t){
@@ -774,7 +868,7 @@ function rOzt(){
   const today=iso(new Date()),from=U.rng?plus(today,1-U.rng):"0",L=sessOf(a=>a.g>=from&&a.g<=today&&(!U.otm||a.tid===U.otm));
   if(!L.length)return $("#o-body").innerHTML=`<div class="empty" style="margin-top:16px"><h3>Bu aralıkta antrenman yok</h3><p>Antrenman yazdıkça hangi drili kaç kez ve kaç dakika yaptırdığın burada görünür.</p></div>`;
   const D=new Map(),K=new Map();
-  for(const a of L)for(const i of a.items){const k=i.d||low(i.ad),o=D.get(k)||{ad:S.drill.get(i.d)?.ad||i.ad,n:0,m:0};o.n++;o.m+=+i.dk||0;D.set(k,o);const c=S.drill.get(i.d)?.kat||i.kat||"Diğer";K.set(c,(K.get(c)||0)+(+i.dk||0))}
+  for(const a of L)for(const i of a.items){const k=i.d||low(i.ad),o=D.get(k)||{ad:S.drill.get(i.d)?.ad||i.ad||"Adsız drill",n:0,m:0};o.n++;o.m+=+i.dk||0;D.set(k,o);const c=S.drill.get(i.d)?.kat||i.kat||"Diğer";K.set(c,(K.get(c)||0)+(+i.dk||0))}
   const T=L.reduce((s,a)=>s+dkSum(a),0),B=[...D.values()].sort((a,b)=>b.n-a.n||b.m-a.m),mx=B[0]?.n||1,C=[...K].filter(x=>x[1]).sort((a,b)=>b[1]-a[1]),cx=C[0]?.[1]||1;
   const bar=(t,r,w)=>`<div><div class="t"><span>${esc(t)}</span><span>${r}</span></div><div class="b"><s style="width:${Math.max(2,w*100).toFixed(1)}%"></s></div></div>`;
   $("#o-body").innerHTML=`<div class="kpi"><div><b>${L.length}</b>antrenman</div><div><b>${T.toLocaleString("tr-TR")}</b>dakika</div><div><b>${B.length}</b>farklı drill</div></div><div class="cols"><div><h3>En çok yaptırdığın driller</h3><div class="bars">${B.slice(0,15).map(x=>bar(x.ad,`${x.n} kez${x.m?`, ${x.m} dk`:""}`,x.n/mx)).join("")}</div></div>${C.length?`<div><h3>Dakikaların dağılımı</h3><div class="bars">${C.map(x=>bar(x[0],`${x[1]} dk`,x[1]/cx)).join("")}</div></div>`:""}</div>`;
@@ -794,19 +888,27 @@ async function restore(f){
 }
 
 /* ---------- gezinme ve olaylar ---------- */
-const R={gun:rGun,drl:rDrl,ciz:rCiz,spr:rSpr,tkm:rTkm,ozt:rOzt};
+const R={pln:rPln,gun:rGun,drl:rDrl,ciz:rCiz,spr:rSpr,tkm:rTkm,ozt:rOzt};
 function render(){R[U.tab]()}
-function go(t){U.tab=t;document.body.classList.toggle("oncourt",t==="ciz");for(const k in R)$("#v-"+k).hidden=k!==t;document.querySelectorAll("#nav button").forEach(b=>b.dataset.v===t?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));render()}
+function go(t){U.tab=t;document.body.classList.toggle("oncourt",t==="ciz");for(const k in R)$("#v-"+k).hidden=k!==t;document.querySelectorAll("#nav button").forEach(b=>b.dataset.v===(t==="pln"?"gun":t)?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));render()}
 const A={
-  tab:v=>{go(v);scrollTo(0,0)},week:v=>{const g=plus(U.g,+v);U.g=g<BAS&&U.g>=BAS?BAS:g;rGun()},today:()=>{U.g=nowG();rGun()},mod:v=>{setMod(v);rGun()},ptm:v=>{U.ptm=v;mem.set("antd-tid",v);rGun()},padd:v=>progForm(null,v),pedit:v=>progForm(prog(U.ptm,monday(U.g)).find(x=>x.id===v)),
+  tab:async v=>{if(U.tab==="pln"&&PL.edit&&F){if(PL.dirty&&!planEmpty()){const m=planCheck();if(m)return toast(m);try{await planSave();toast("Plan kaydedildi.")}catch(e){return toast(why(e))}}mem.del("antd-sess");F=null;PL.edit=PL.dirty=false}go(v);scrollTo(0,0)},week:v=>{const g=plus(U.g,+v);U.g=g<BAS&&U.g>=BAS?BAS:g;rGun()},today:()=>{U.g=nowG();rGun()},mod:v=>{setMod(v);rGun()},ptm:v=>{U.ptm=v;mem.set("antd-tid",v);rGun()},padd:v=>progForm(null,v),pedit:v=>{const t=U.ptm,h=monday(U.g),x=prog(t,h).find(y=>y.id===v);if(x.t!=="antrenman")return progForm(x);const g=plus(h,x.g),c=contOf(t,g,x);
+    c&&(full(c)||came(c)!==null)?planView(c.id):planEdit(c?{...clone(c),p:x.id}:{id:uid(),g,s:x.s,b:x.b,tid:t,items:[],not:"",p:x.id})},tropen:planView,
+  pprog:()=>{const a=PL.edit?F:S.antrenman.get(PL.id),x=progOf(a);if(!x)return;U.ptm=a.tid;U.g=a.g;progForm(x)},
+  psave:async(_,b)=>{const E1=m=>{$("#p-err").textContent=m;toast(m)},m=planCheck()||(planEmpty()?"Plana en az bir şey yaz.":"");if(m)return E1(m);await busy(b,async()=>{await planSave();planView(F.id);toast("Plan kaydedildi.")},E1)},
+  pcancel:async()=>{if(PL.dirty&&!planEmpty()){const v=await choose("Değişiklikler kaydedilmedi","",[{t:"Yazmaya devam et",v:1,c:"cta"},{t:"Kaydetmeden çık",v:2,c:"bad"}]);if(v!==2)return}mem.del("antd-sess");const id=F.id;F=null;PL.edit=PL.dirty=false;S.antrenman.has(id)&&(full(S.antrenman.get(id))||came(S.antrenman.get(id))!==null)?planView(id):go("gun")},
+  patt:attForm,pnew:()=>{F.items.push(blank());fKeep();rPln()},pdel:(v,b)=>{const o=F.items.splice(+b.dataset.n,1)[0],k=+b.dataset.n;fKeep();rPln();if(used(o))toast("Drill çıkarıldı.","Geri al",()=>{if(!F)return;F.items.splice(k,0,o);fKeep();rPln()})},
+  pup:(v,b)=>{const i=+b.dataset.n,x=F.items;[x[i-1],x[i]]=[x[i],x[i-1]];fKeep();rPln()},pdn:(v,b)=>{const i=+b.dataset.n,x=F.items;[x[i+1],x[i]]=[x[i],x[i+1]];fKeep();rPln()},
+  parch:async(v,b)=>{const k=+b.dataset.n,d=await pickDrill();if(!d||!F)return;F.items[k]={...F.items[k],c:undefined,...snap(d)};if(!F.items[k].c)delete F.items[k].c;fKeep();rPln()},
+  pcourt:async(v,b)=>{const k=+b.dataset.n,h=!!drawing(F.items[k])?.items?.length,w=await choose(h?"Çizim":"Çizim ekle",F.items[k].ad||`Drill ${k+1}`,[{t:h?"Çizimi düzenle":"Sahada çiz",v:"c",c:"cta"},{t:"Arşivden drill seç",v:"a"}]);w==="c"?planDraw(k):w==="a"&&A.parch(null,b)},
+  relink:(v,b)=>{const u=+b.dataset.n;$("#pl").close();planEdit(S.antrenman.get(v));planDraw(u)},backplan:async()=>{if(E.dirty){const v=await choose("Çizim plana eklenmedi","",[{t:"Plana ekle",v:1,c:"cta"},{t:"Eklemeden dön",v:2,c:"bad"}]);if(!v)return;if(v===1)return saveDraw()}const L=E.link;E.link=null;E.dirty=false;mem.del("antd-draft");if(F&&F.id===L.a)go("pln");else planView(L.a)},
+  delplan:v=>{go("gun");remove("antrenman",v,"Plan silindi.")},
+  print:()=>{const a=S.antrenman.get(PL.id),o=document.title,f=()=>{document.title=o;removeEventListener("afterprint",f)};document.title=`Antrenman planı ${S.takim.get(a.tid)?.n||a.tn||""} ${fmt(a.g,{day:"numeric",month:"long",year:"numeric"})}`;addEventListener("afterprint",f);try{print()}catch{toast("Yazdırma açılamadı. Siteyi Chrome'da açıp tekrar dene.")}},
   pclear:async()=>{const t=U.ptm,h=monday(U.g),old=prog(t,h);try{await putProg(t,h,[]);render();undoP(t,h,old,"Haftalık program temizlendi.")}catch(e){toast(why(e))}},
   pcopy:async()=>{const t=U.ptm,h=monday(U.g),v=await choose("Nereden kopyalansın?","Kopyaladıktan sonra tek tek değiştirebilirsin.",srcs(h));if(!v)return;try{await putProg(t,h,v.map(x=>({...x,id:uid()})));render();toast("Program kopyalandı.")}catch(e){toast(why(e))}},day:v=>{U.g=v;rGun()},gtm:v=>{U.tm=v;if(v)mem.set("antd-tid",v);rGun()},
-  newsess:()=>sessForm(newSess([])),teamsess:()=>{U.g=nowG();sessForm(newSess([],U.tkm))},editsess:v=>sessForm(clone(S.antrenman.get(v))),
-  copysess:v=>sessForm({...clone(S.antrenman.get(v)),id:uid(),g:nowG()}),delsess:v=>remove("antrenman",v,"Antrenman silindi."),
-  seclose:()=>{F=null;mem.del("antd-sess");$("#se").close()},fsave:sessSave,fown:()=>{F.items.push({ad:"",dk:"",not:""});fItems();$("#f-items").lastElementChild.querySelector("input").focus()},
-  fadd:v=>{F.items.push(snap(S.drill.get(v)));fItems();toast("Drill eklendi.")},fdel:v=>{F.items.splice(+v,1);fItems()},
-  fup:v=>{const i=+v,x=F.items;[x[i-1],x[i]]=[x[i],x[i-1]];fItems()},fdn:v=>{const i=+v,x=F.items;[x[i+1],x[i]]=[x[i],x[i+1]];fItems()},
-  playit:(v,b)=>{const a=S.antrenman.get(v),i=a.items[+b.dataset.n],c=drawing(i);detail({...c,id:"log",ad:i.ad,kat:i.kat||"",dk:i.dk,not:i.not||S.drill.get(i.d)?.not||""},{log:1,sub:`${tname(a)}, ${fmt(a.g,{day:"numeric",month:"long"})}`})},
+  newsess:()=>planEdit(newSess([])),teamsess:()=>{U.g=nowG();planEdit(newSess([],U.tkm))},editsess:v=>planEdit(S.antrenman.get(v)),
+  copysess:v=>{const c=clone(S.antrenman.get(v));delete c.p;delete c.k;planEdit({...c,id:uid(),g:nowG()},true)},delsess:v=>remove("antrenman",v,"Antrenman silindi."),
+  playit:(v,b)=>{const a=S.antrenman.get(v),i=a.items[+b.dataset.n],c=drawing(i);detail({...c,id:"log",ad:i.ad,kat:i.kat||"",dk:i.dk,not:i.not||S.drill.get(i.d)?.not||""},{log:1,re:[v,b.dataset.n],sub:`${tname(a)}, ${fmt(a.g,{day:"numeric",month:"long"})}`})},
   kat:v=>{U.kat=v;rDrl()},newdrill:()=>drillForm(emptyDrill()),code:codeForm,opend:v=>detail(S.drill.get(v)),openx:v=>detail(ORNEK.find(o=>o.id===v),{ex:1}),
   takex:async v=>{try{await put("drill",{...clone(ORNEK.find(o=>o.id===v)),t0:Date.now()});$("#pl").close();render();toast("Drill arşivine eklendi.")}catch(e){toast(why(e))}},
   plclose:()=>$("#pl").close(),pt:()=>H.toggle(),psp:()=>H.next(),
@@ -816,7 +918,7 @@ const A={
   deld:v=>{$("#pl").close();remove("drill",v,"Drill silindi. Eski antrenman kayıtları duruyor.")},
   dtosess:async v=>{const d=S.drill.get(v);$("#pl").close();if(!S.takim.size){toast("Önce bir takım ekle.");return go("tkm")}
     const L=sessOf(a=>a.g===U.g);let to="new";if(L.length)to=await choose("Hangi antrenmana?",fmt(U.g,{day:"numeric",month:"long",weekday:"long"}),[...L.map(a=>({t:`${tname(a)}${a.s?" "+a.s:""}`,v:a.id})),{t:"Yeni antrenman",v:"new",c:"cta"}]);
-    if(!to)return;const a=to==="new"?newSess([]):clone(S.antrenman.get(to));a.items.push(snap(d));sessForm(a)},
+    if(!to)return;const a=to==="new"?newSess([]):clone(S.antrenman.get(to));a.items.push(snap(d));planEdit(a,true)},
   tool:v=>{E.tool=v;if(v!=="move")E.sel=null;rCiz()},add:addItem,
   six:()=>{push();for(const n of [1,6,5,4,3,2])if(!E.d.items.some(x=>x.k==="p"&&x.t===String(n)))E.d.items.push({id:uid(),k:"p",t:String(n),x:ZONE[n][0],y:ZONE[n][1]});rCiz()},
   undo:()=>back(E.his,E.fut),redo:()=>back(E.fut,E.his),
@@ -835,10 +937,9 @@ const A={
   logout:async()=>{await sb.auth.signOut({scope:"local"});mem.del("antd-draft");mem.del("antd-sess");location.reload()}
 };
 document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b&&!b.disabled)A[b.dataset.a]?.(b.dataset.v,b)});
-$("#se").addEventListener("input",()=>setTimeout(fKeep));
 document.addEventListener("input",e=>{const t=e.target,d=E.d;
-  if(t.dataset.f&&F)F.items[+t.dataset.n][t.dataset.f]=t.value;
-  else if(t.id==="f-q"){F.q=t.value;fPick()}else if(t.id==="d-q"){U.q=t.value;rDrl()}else if(t.id==="s-q"){U.sq=t.value;rSpr()}
+  if(t.dataset.p&&F){const k=t.dataset.p.split(".");let o=F;while(k.length>1)o=o[k.shift()];o[k[0]]=t.value;fKeep()}
+  else if(t.id==="d-q"){U.q=t.value;rDrl()}else if(t.id==="s-q"){U.sq=t.value;rSpr()}
   else if(t.id==="e-lab"){const x=d.items.find(q=>q.id===E.sel);if(x){x.t=t.value.trim();E.dirty=true;rCiz()}}
   else if(t.id==="e-snote"){d.steps[E.i].n=t.value;E.dirty=true;draftSave()}
   else if(t.id==="e-dur"){d.steps[E.i].d=+t.value;E.dirty=true;rCiz()}
@@ -849,7 +950,6 @@ document.addEventListener("input",e=>{const t=e.target,d=E.d;
 });
 $("#e-file").addEventListener("change",e=>{const f=e.target.files[0];e.target.value="";if(f)readPhoto(f)});
 $("#bk-file").addEventListener("change",e=>{const f=e.target.files[0];e.target.value="";if(f)restore(f)});
-$("#se").addEventListener("cancel",e=>e.preventDefault());
 $("#e-kat").innerHTML=KAT.map(k=>`<option>${k}</option>`).join("");
 if(!HTMLElement.prototype.showPopover)$("#toast").hidden=true;
 
@@ -861,7 +961,7 @@ async function enter(s){
   try{await loadAll()}catch(e){U.mod="icerik";go("gun");$("#g-list").innerHTML=`<div class="empty" style="margin-top:14px"><h3>Kayıtlar yüklenemedi</h3><p>${esc(why(e).replace(" Kaydedilmedi.",""))}</p><button class="cta" onclick="location.reload()">Tekrar dene</button></div>`;return}
   go("gun");
   try{const j=JSON.parse(mem.get("antd-draft")||"null");if(j?.dirty){E.d=clean(j.d);E.dirty=true;if(S.drill.get(E.d.id)?.foto){E.d.foto=true;photoLoad()}else{delete E.d.foto;delete E.d.ph}}}catch{}
-  try{const f=JSON.parse(mem.get("antd-sess")||"null");if(f?.id&&Array.isArray(f.items)&&(f.items.length||f.not)&&S.takim.size){sessForm(f);toast("Yarım kalan antrenman kaydın açıldı.")}}catch{}
+  try{const f=JSON.parse(mem.get("antd-sess")||"null");if(f?.id&&Array.isArray(f.items)&&S.takim.size){planEdit(f,true);toast("Yarım kalan antrenman kaydın açıldı.")}}catch{}
 }
 let art=null;
 function showLogin(msg){$("#app").hidden=true;$("#login").hidden=false;$("#lg-err").textContent=msg||"";if(!art){art=animate($("#loginart"),ORNEK[1]);if(!still())art.play()}}
