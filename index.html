@@ -271,6 +271,11 @@ div.it{cursor:default}.it svg.th,.it .no{width:62px;height:62px;border-radius:9p
 </section>
 
 <style>
+@media(min-width:680px){.mvs{grid-template-columns:repeat(6,minmax(0,1fr))!important}}
+.mvs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}.mvs button{min-height:66px;padding:8px 6px 9px;border-radius:12px;font-size:14px;line-height:1.15;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.mvs [data-v="-"]{grid-column:1/-1;flex-direction:row;min-height:44px;gap:8px}.row>[data-a=pdfl]{flex:none}
+.mvs b{font:700 26px/1 "Archivo Narrow","Arial Narrow",sans-serif;color:var(--link)}.mvs [aria-pressed=true]{background:#e30a17;border-color:transparent;color:#fff}.mvs [aria-pressed=true] b{color:#fff}
+.pgs{display:flex;gap:12px;overflow-x:auto;padding:12px;background:var(--soft);border-radius:12px;min-height:min(50vh,440px)}.pgs img{height:min(50vh,440px);width:auto;flex:none;margin:auto;border:1px solid var(--line);background:#fff}
 .ath{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:8px 0}
 .av{width:54px;height:54px;border-radius:14px;object-fit:cover;display:grid;place-items:center;background:#e30a17;color:#fff;font:700 26px/1 "Archivo Narrow","Arial Narrow",sans-serif}.ath em{font:700 21px/1 "Archivo Narrow","Arial Narrow",sans-serif;color:var(--link);margin-right:3px}
 .ac{display:grid;grid-template-columns:132px minmax(0,1fr);gap:16px;align-items:start}.ac.ed1{align-items:center}.ph{width:132px;height:132px;border-radius:16px;overflow:hidden;background:var(--soft);display:grid;place-items:center}.ph img{width:100%;height:100%;object-fit:cover}.ph span{font:700 62px/1 "Archivo Narrow","Arial Narrow",sans-serif}.ph svg{width:62px;height:62px;fill:none;stroke:var(--mut);stroke-width:1.4}
@@ -286,12 +291,14 @@ div.it{cursor:default}.it svg.th,.it .no{width:62px;height:62px;border-radius:9p
   <div class="cov" data-art="spr"><div class="ct1"><h2>Sporcular</h2><p>Kart, fotoğraf ve notlar.</p><div class="row"><button class="cta" data-a="newath">Sporcu ekle</button><button data-a="bulk">Toplu ekle</button></div></div></div>
   <div style="margin:14px 0 10px"><input id="s-q" type="search" placeholder="Sporcu ara" aria-label="Sporcu ara"></div>
   <div class="chips" id="s-tm"></div>
+  <div id="s-mv"></div>
   <div id="s-list" style="margin-top:10px"></div>
 </section>
 
 <style>
 table{width:100%;border-collapse:collapse;margin-top:12px}th{font-weight:500;font-size:14px;color:var(--mut);text-align:left}th,td{padding:11px 6px;border-bottom:1px solid var(--line)}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}td.f{font:700 24px/1 "Archivo Narrow","Arial Narrow",sans-serif;width:44px}
+@media(max-width:480px){.kdr th,.kdr td{padding-left:4px;padding-right:4px}.kdr td.f{width:34px}}
 td button{background:none;border:0;padding:0;text-align:left;min-height:32px}
 .his{border-top:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;border-width:1px 0 0;border-radius:0;text-align:left;font-weight:400;background:none}
 .his .d{font:700 26px/1 "Archivo Narrow","Arial Narrow",sans-serif}.his .d small{display:block;font:500 13px/1.3 Archivo,sans-serif;color:var(--mut)}
@@ -355,6 +362,10 @@ const still=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
 const mem={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch{return false}},del(k){try{localStorage.removeItem(k)}catch{}}};
 const KAT=["Isınma","Servis","Manşet","Pas","Hücum","Blok","Defans","Oyun","Kondisyon","Diğer"];
 const MEVKI=["Pasör","Smaçör","Orta oyuncu","Pasör çaprazı","Libero"];
+const MVL=[["Pasör","Pasörler"],["Pasör çaprazı","Pasör çaprazları"],["Smaçör","Smaçörler"],["Orta oyuncu","Orta oyuncular"],["Libero","Liberolar"],["-","Mevkisi yazılmamış"]];
+const mvOk=(s,m)=>!m||(m==="-"?!s.mv:s.mv===m),mvAd=m=>MVL.find(x=>x[0]===m)?.[1]||"";
+function mevkiBul(x){const k=low(x).replace(/[çğıöşü]/g,c=>"cgiosu"["çğıöşü".indexOf(c)]).replace(/\s+/g," ").trim();
+  return !k?"":/capraz|^pc$/.test(k)?"Pasör çaprazı":/^pas|^p$/.test(k)?"Pasör":/^sma|^s$/.test(k)?"Smaçör":/^orta|^o$/.test(k)?"Orta oyuncu":/^lib|^l$/.test(k)?"Libero":""}
 const KINDS=["takim","sporcu","drill","antrenman","foto"];
 
 /* ---------- kayıt yeri ---------- */
@@ -623,7 +634,7 @@ const ORNEK=[
 /* ---------- durum ---------- */
 const BAS="2027-01-04"; /* takvimin başladığı gün */
 const nowG=()=>{const t=iso(new Date());return t<BAS?BAS:t};
-const U={stm:"",sq:"",iq:"",tab:"ana",mod:["icerik","mac"].includes(mem.get("antd-mod"))?mem.get("antd-mod"):"program",mg:"",mtm:"",ptm:mem.get("antd-tid")||"",g:nowG(),tm:"",kat:"",q:"",tkm:"",tv:"sporcu",rng:"30",otm:""};
+const U={stm:"",smv:"",tmv:"",sq:"",iq:"",tab:"ana",mod:["icerik","mac"].includes(mem.get("antd-mod"))?mem.get("antd-mod"):"program",mg:"",mtm:"",ptm:mem.get("antd-tid")||"",g:nowG(),tm:"",kat:"",q:"",tkm:"",tv:"sporcu",rng:"30",otm:""};
 const teams=()=>[...S.takim.values()].sort((a,b)=>(a.o??0)-(b.o??0));
 const tname=a=>S.takim.get(a.tid)?.n??a.tn??"Takım";
 const dkSum=a=>a.items.reduce((s,i)=>s+(Number(i.dk)||0),0)||mins(a);
@@ -957,7 +968,7 @@ function rDrl(){
 }
 let H=null;
 const dosya=u=>`${($("#pl h2")?.textContent||"drill").replace(/[^\p{L}\p{N} _-]/gu,"").trim().slice(0,50)||"drill"}.${u}`;
-function indir(b,u){const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=dosya(u);document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),8000)}
+function indir(b,u,ad){const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=ad||dosya(u);document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),8000)}
 function detail(d,o={}){
   const h=d.items?.length,mine=S.drill.has(d.id)&&!o.log,u=mine?uses(d.id):null;H?.stop();
   $("#pl-in").innerHTML=`<div class="hd"><div><h2>${esc(d.ad||"Adsız drill")}</h2><p class="mut">${esc([o.sub,d.kat,d.dk?d.dk+" dk":""].filter(Boolean).join(", "))}</p></div><button data-a="plclose">Kapat</button></div>
@@ -1102,17 +1113,79 @@ async function readPhoto(f){
   }catch(e){console.error(e);toast("Bu fotoğraf açılamadı. JPEG ya da PNG dene.")}
 }
 
+/* ---------- mevki butonları, kadro tablosu ve PDF ---------- */
+const mvBtn=(a,cur,L,hep)=>`<div class="mvs" role="group" aria-label="Mevkiler">${[["",hep],...MVL].map(([m,t])=>{const n=L.filter(s=>mvOk(s,m)).length;return m==="-"&&!n?"":`<button data-a="${a}" data-v="${esc(m)}" aria-pressed="${m===cur}"><b>${n}</b>${esc(t)}</button>`}).join("")}</div>`;
+const kg=s=>String(s.kilo).replace(".",","),ort=(A,k)=>{const v=A.map(s=>s[k]).filter(x=>x!==""&&x!=null);return v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):0};
+const ortYazi=A=>[ort(A,"boy")?`Ortalama boy ${ort(A,"boy")} cm`:"",ort(A,"kilo")?`${ort(A,"boy")?"ortalama":"Ortalama"} kilo ${ort(A,"kilo")} kg`:""].filter(Boolean).join(", ");
+const tmAd=s=>myTeams(s).map(t=>t.n).join(", ")||"Takımsız";
+const tablo=(A,tm)=>`<table class="kdr"><thead><tr><th>No</th><th>Sporcu</th><th class="n">Doğum</th><th class="n">Boy</th><th class="n">Kilo</th></tr></thead><tbody>${A.map(s=>`<tr><td class="f">${esc(s.no)}</td><td><button data-a="openath" data-v="${esc(s.id)}">${esc(s.ad)}</button><div class="mut sm">${esc([s.mv,tm?tmAd(s):""].filter(Boolean).join(", "))}</div></td><td class="n">${s.dy?esc(s.dy):"–"}</td><td class="n">${s.boy?esc(s.boy):"–"}</td><td class="n">${s.kilo?esc(kg(s)):"–"}</td></tr>`).join("")}</tbody></table>`;
+const sprSec=()=>{const q=low(U.sq);return aths(s=>(!U.stm||(U.stm==="-"?!myTeams(s).length:s.tids.includes(U.stm)))&&mvOk(s,U.smv)&&(!q||low([s.ad,s.no,s.mv,s.dy,s.not].join(" ")).includes(q)))};
+const tkmSec=()=>aths(s=>(U.tkm==="*"||s.tids.includes(U.tkm))&&mvOk(s,U.tmv));
+const A4K=1654/210; /* 200 dpi A4, ölçüler milimetre */
+function kadroSayfa(g,A,i,n,son,all){
+  const c=document.createElement("canvas"),x=c.getContext("2d");c.width=1654;c.height=2339;
+  const F={k:"Archivo, Arial, sans-serif",d:'"Archivo Narrow", "Arial Narrow", Arial, sans-serif'};
+  const yaz=(t,X,Y,mm,w=500,o={})=>{t=String(t);let z=mm*A4K;const f=()=>x.font=`${w} ${z}px ${o.d?F.d:F.k}`;f();if(o.en){const m=o.en*A4K,q=x.measureText(t).width;if(q>m){z*=Math.max(.72,m/q);f();while(t.length>2&&x.measureText(t).width>m)t=t.replace(/…$/,"").slice(0,-1).trimEnd()+"…"}}x.fillStyle=o.c||"#1d0c10";x.textAlign=o.a||"left";x.fillText(t,X*A4K,Y*A4K)};
+  const kut=(X,Y,W,H,r)=>{x.fillStyle=r;x.fillRect(X*A4K,Y*A4K,W*A4K,H*A4K)};
+  kut(0,0,210,297,"#fff");kut(0,0,210,36,"#e30a17");
+  /* ay yıldız */
+  {const h=30,ox=176,oy=18,d=(X,R,f)=>{x.fillStyle=f;x.beginPath();x.arc(X*A4K,oy*A4K,R*A4K,0,7);x.fill()};d(ox,h*.25,"#fff");d(ox+h*.0625,h*.2,"#e30a17");x.fillStyle="#fff";x.beginPath();for(let k=0;k<10;k++){const a=Math.PI+k*Math.PI/5,q=h*.125*(k%2?.381966:1);x.lineTo((ox+h*.3208+q*Math.cos(a))*A4K,(oy+q*Math.sin(a))*A4K)}x.fill()}
+  yaz(g.ad,14,18.5,10,800,{c:"#fff",en:142});yaz(g.alt,14,28,5,600,{c:"#fff",en:142});
+  const S0=all?[["No",14],["Ad soyad",28],["Takım",90],["Mevki",127],["Doğum yılı",171,1],["Boy",184,1],["Kilo",196,1]]:[["No",14],["Ad soyad",30],["Mevki",106],["Doğum yılı",162,1],["Boy",179,1],["Kilo",196,1]];
+  S0.forEach(([t,X,r])=>yaz(t,X,45.5,3.3,600,{c:"#74565a",a:r?"right":"left"}));kut(14,48,182,.5,"#e30a17");
+  A.forEach((s,k)=>{const y=48.5+k*8.1,b=y+5.6,v=all?[s.no,s.ad,tmAd(s),s.mv,s.dy,s.boy,s.kilo===""?"":kg(s)]:[s.no,s.ad,s.mv,s.dy,s.boy,s.kilo===""?"":kg(s)];
+    if(k%2)kut(14,y,182,8.1,"#fdf4f2");
+    v.forEach((t,j)=>{const [,X,r]=S0[j];if(t===""||t==null){if(j)yaz("–",X,b,4,400,{c:"#b79a9c",a:r?"right":"left"});return}
+      j===0?yaz(t,X,b+.2,5.4,700,{d:1,c:"#c40813"}):yaz(t,X,b,4,j===1?600:400,{a:r?"right":"left",en:j===1?(all?59:73):!r?(all?(j===2?34:29):36):0})});kut(14,y+8,182,.18,"#ecd6d3")});
+  if(son){const t=ortYazi(g.A);yaz([`${g.A.length} sporcu`,t].filter(Boolean).join(". "),14,48.5+A.length*8.1+8,3.8,600)}
+  yaz("Samet Gümüş",14,288,3.4,600,{c:"#74565a"});yaz(fmt(iso(new Date()),{day:"numeric",month:"long",year:"numeric"})+(n>1?`   ${i} / ${n}`:""),196,288,3.4,500,{c:"#74565a",a:"right"});
+  return new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(Error("sayfa")),"image/jpeg",.93));
+}
+async function pdfYap(R,ad){ /* her sayfası bir resim olan sade PDF */
+  const E=new TextEncoder,P=[],off=[];let len=0;const w=v=>{const u=typeof v==="string"?E.encode(v):v;P.push(u);len+=u.length},ob=(n,...v)=>{off[n]=len;w(`${n} 0 obj\n`);v.forEach(w);w("\nendobj\n")};
+  w("%PDF-1.4\n%âãÏÓ\n");ob(1,"<</Type/Catalog/Pages 2 0 R/Lang(tr)>>");ob(2,`<</Type/Pages/Count ${R.length}/Kids[${R.map((_,i)=>`${4+i*3} 0 R`).join(" ")}]>>`);
+  ob(3,`<</Title<FEFF${[...ad].map(c=>c.charCodeAt(0).toString(16).padStart(4,"0")).join("")}>>>`);
+  for(let i=0;i<R.length;i++){const n=4+i*3,b=new Uint8Array(await R[i].arrayBuffer()),q="q 595.28 0 0 841.89 0 0 cm /I Do Q";
+    ob(n,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595.28 841.89]/Resources<</XObject<</I ${n+2} 0 R>>>>/Contents ${n+1} 0 R>>`);ob(n+1,`<</Length ${q.length}>>\nstream\n${q}\nendstream`);
+    ob(n+2,`<</Type/XObject/Subtype/Image/Width 1654/Height 2339/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${b.length}>>\nstream\n`,b,"\nendstream")}
+  const x=len;w(`xref\n0 ${off.length}\n0000000000 65535 f \n`+off.slice(1).map(o=>String(o).padStart(10,"0")+" 00000 n \n").join("")+`trailer\n<</Size ${off.length}/Root 1 0 R/Info 3 0 R>>\nstartxref\n${x}\n%%EOF`);
+  return new Blob(P,{type:"application/pdf"})}
+async function kadroPdf(G,all,ad){
+  const met=G.flatMap(g=>[g.ad,g.alt,...g.A.flatMap(s=>[s.ad,s.mv,tmAd(s)])]).join("")+"Samet Gümüş Doğum yılı 0123456789";
+  await Promise.race([Promise.all(["400","500","600","800"].map(w=>document.fonts.load(`${w} 40px Archivo`,met)).concat(document.fonts.load('700 40px "Archivo Narrow"',met))).catch(()=>{}),new Promise(r=>setTimeout(r,4000))]);
+  const P=[];for(const g of G)for(let i=0;i<g.A.length;i+=27)P.push([g,g.A.slice(i,i+27),i+27>=g.A.length]);
+  const R=[];for(const [i,[g,A,son]] of P.entries())R.push(await kadroSayfa(g,A,i+1,P.length,son,all));
+  return{R,pdf:await pdfYap(R,ad)}}
+function listeForm(yer){
+  const tk=yer==="tkm",v=tk?U.tkm:U.stm,m=tk?U.tmv:U.smv,hep=tk?v==="*":!v,A=tk?tkmSec():sprSec(),T=teams(),alt=m?mvAd(m):"Kadro listesi";
+  if(!A.length)return toast("Bu listede sporcu yok.");
+  const ad=hep?"Bütün takımlar":v==="-"?"Takımsız sporcular":S.takim.get(v).n,sira=s=>{const i=T.findIndex(t=>s.tids.includes(t.id));return i<0?99:i};
+  let ayri=hep&&!m,no=0,urls=[];const G=()=>!hep?[{ad,alt,A}]:!ayri?[{ad,alt,A:[...A].sort((a,b)=>sira(a)-sira(b))}]:[...T.map(t=>({ad:t.n,alt,A:A.filter(s=>s.tids.includes(t.id))})),{ad:"Takımsız sporcular",alt,A:A.filter(s=>!myTeams(s).length)}].filter(g=>g.A.length);
+  $("#fm-in").innerHTML=`<div class="hd"><div><h2>${esc(ad)}</h2><p class="mut">${esc(`${m?mvAd(m)+", ":""}${A.length} sporcu`)}</p></div><button data-a="fmclose">Kapat</button></div>${hep?`<div class="seg" id="l-gr"><button data-l="1">Her takım ayrı sayfa</button><button data-l="">Hepsi tek listede</button></div>`:""}<div class="pgs" id="l-pg" tabindex="0" aria-label="PDF önizlemesi"></div><p class="mut sm" id="l-n" aria-live="polite"></p><div class="row" id="l-b"></div>`;
+  const yap=async()=>{const k=++no,box=$("#l-pg");$("#l-n").textContent="PDF hazırlanıyor…";$("#l-b").innerHTML="";document.querySelectorAll("#l-gr button").forEach(b=>b.setAttribute("aria-pressed",!!b.dataset.l===ayri));
+    try{const isim=`${ad} ${low(alt)}`.replace(/[^\p{L}\p{N}. _-]/gu,"").trim(),{R,pdf}=await kadroPdf(G(),hep&&!ayri,isim);if(k!==no||!box.isConnected)return;
+      urls.forEach(URL.revokeObjectURL);urls=R.map(b=>URL.createObjectURL(b));box.innerHTML=urls.map((u,i)=>`<img src="${u}" alt="${i+1}. sayfa">`).join("");$("#l-n").textContent=`${R.length} sayfa, A4`;
+      const f=new File([pdf],isim+".pdf",{type:"application/pdf"}),sh=!!navigator.canShare?.({files:[f]});
+      $("#l-b").innerHTML=`<button class="cta" id="l-dl">PDF'i indir</button>${sh?'<button id="l-sh">Paylaş</button>':""}`;$("#l-dl").onclick=()=>{indir(f,"pdf",f.name);toast("PDF indirildi.")};if(sh)$("#l-sh").onclick=()=>navigator.share({files:[f],title:isim}).catch(()=>{})}
+    catch(e){console.error(e);if(k===no&&box.isConnected)$("#l-n").textContent="PDF hazırlanamadı. Siteyi yenileyip tekrar dene."}};
+  $("#fm-in").onclick=e=>{const b=e.target.closest("[data-l]");if(!b||!!b.dataset.l===ayri)return;ayri=!!b.dataset.l;yap()};
+  $("#fm").addEventListener("close",()=>{no++;urls.forEach(URL.revokeObjectURL);$("#fm-in").onclick=null},{once:true});
+  open($("#fm"));$("#fm").scrollTop=0;yap();
+}
+
 /* ---------- takımlar ---------- */
 function rTkm(){
-  const T=teams();if(!S.takim.has(U.tkm))U.tkm=T[0]?.id||"";
-  $("#t-chips").innerHTML=T.map(t=>chip("ttm",t.id,U.tkm,t.n)).join("");
+  const T=teams();if(!S.takim.has(U.tkm)&&!(U.tkm==="*"&&T.length))U.tkm=T[0]?.id||"";
+  $("#t-chips").innerHTML=(T.length>1?chip("ttm","*",U.tkm,"Hepsi"):"")+T.map(t=>chip("ttm",t.id,U.tkm,t.n)).join("");
+  const B0=aths(s=>U.tkm==="*"||s.tids.includes(U.tkm));if(U.tmv==="-"&&B0.every(s=>s.mv))U.tmv="";
+  const pdf=`<button data-a="pdfl" data-v="tkm"${B0.some(s=>mvOk(s,U.tmv))?"":" disabled"}>PDF al</button>`,liste=tm=>{const A=tkmSec();return mvBtn("tmv",U.tmv,B0,tm?"Bütün sporcular":"Bütün takım")+`<div class="row sp" style="margin-top:12px;flex-wrap:nowrap"><span class="mut">${ortYazi(A)||A.length+" sporcu"}</span>${pdf}</div>`+(A.length?tablo(A,tm):`<p class="mut" style="padding:18px 0">${B0.length?"Bu mevkide sporcu yok.":tm?"Henüz sporcu yok.":"Bu takımda henüz sporcu yok."}</p>`)};
+  if(U.tkm==="*")return $("#t-body").innerHTML=`<h3 style="font-size:28px">Bütün takımlar</h3>${liste(true)}`;
   const t=S.takim.get(U.tkm);
   if(!t)return $("#t-body").innerHTML=`<div class="empty"><h3>Henüz takım yok</h3><button class="cta" data-a="four">1. Lig, 2. Lig, Yıldız ve Küçük takımlarını ekle</button><button data-a="newteam">Başka bir takım yaz</button></div>`;
-  const A=aths(s=>s.tids.includes(t.id)),L=sessOf(a=>a.tid===t.id).reverse();
-  const av=k=>{const v=A.map(s=>s[k]).filter(x=>x!==""&&x!=null);return v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):0};
+  const L=sessOf(a=>a.tid===t.id).reverse();
   let h=`<div class="row sp"><h3 style="font-size:28px">${esc(t.n)}</h3><div class="row"><button class="txt" data-a="renteam">Adını değiştir</button><button class="txt bad" data-a="delteam">Takımı sil</button></div></div>
-  <div class="seg" style="margin:12px 0;max-width:460px">${chip("tv","sporcu",U.tv,`Sporcular (${A.length})`)}${chip("tv","gecmis",U.tv,`Antrenmanlar (${L.length})`)}</div>`;
-  if(U.tv==="sporcu")h+=`<button class="cta" data-a="fill">Bu takıma sporcu ekle</button>`+(A.length?`${av("boy")?`<p class="mut" style="margin-top:12px">Ortalama boy ${av("boy")} cm${av("kilo")?`, ortalama kilo ${av("kilo")} kg`:""}</p>`:""}<table><thead><tr><th>No</th><th>Sporcu</th><th class="n">Boy</th><th class="n">Kilo</th></tr></thead><tbody>${A.map(s=>`<tr><td class="f">${esc(s.no)}</td><td><button data-a="openath" data-v="${esc(s.id)}">${esc(s.ad)}</button><div class="mut sm">${esc([s.mv,s.dy].filter(Boolean).join(", "))}</div></td><td class="n">${s.boy?esc(s.boy):"–"}</td><td class="n">${s.kilo?esc(s.kilo):"–"}</td></tr>`).join("")}</tbody></table>`:`<p class="mut" style="padding:18px 0">Bu takımda henüz sporcu yok.</p>`);
+  <div class="seg" style="margin:12px 0;max-width:460px">${chip("tv","sporcu",U.tv,`Sporcular (${B0.length})`)}${chip("tv","gecmis",U.tv,`Antrenmanlar (${L.length})`)}</div>`;
+  if(U.tv==="sporcu")h+=`<div class="row"><button class="cta" data-a="fill">Bu takıma sporcu ekle</button><button data-a="bulkteam">Toplu ekle</button></div>${liste(false)}`;
   else h+=`<button class="cta" data-a="teamsess">Antrenman ekle</button><div style="margin-top:14px">${L.slice(0,U.more||60).map(a=>`<button class="his" data-a="goday" data-v="${esc(a.g)}"><span class="d">${day(a.g).getDate()}<small>${fmt(a.g,{month:"short"})} ${a.g.slice(0,4)}</small></span><span>${esc(a.items.map(i=>i.ad).filter(Boolean).join(", ")||(a.h||[]).join(", ")||a.not.slice(0,90)||"Plan yazılmadı")}</span><span class="mut">${dkSum(a)?dkSum(a)+" dk":""}</span></button>`).join("")||`<p class="mut">Bu takıma henüz antrenman yazmadın.</p>`}</div>${L.length>(U.more||60)?`<button data-a="more">Daha eskileri göster</button>`:""}`;
   $("#t-body").innerHTML=h;
 }
@@ -1143,9 +1216,10 @@ function rSpr(){
   if(U.stm&&U.stm!=="-"&&!S.takim.has(U.stm))U.stm="";
   const all=aths(()=>true),free=all.filter(s=>!myTeams(s).length).length;if(U.stm==="-"&&!free)U.stm="";
   $("#s-tm").innerHTML=all.length?chip("stm","",U.stm,`Hepsi (${all.length})`)+teams().map(t=>chip("stm",t.id,U.stm,`${t.n} (${all.filter(s=>s.tids.includes(t.id)).length})`)).join("")+(free?chip("stm","-",U.stm,`Takımsız (${free})`):""):"";
-  const q=low(U.sq),L=all.filter(s=>(!U.stm||(U.stm==="-"?!myTeams(s).length:s.tids.includes(U.stm)))&&(!q||low([s.ad,s.no,s.mv,s.dy,s.not].join(" ")).includes(q)));
+  const B0=all.filter(s=>!U.stm||(U.stm==="-"?!myTeams(s).length:s.tids.includes(U.stm)));if(U.smv==="-"&&B0.every(s=>s.mv))U.smv="";
+  const L=sprSec();$("#s-mv").innerHTML=all.length?mvBtn("smv",U.smv,B0,"Bütün mevkiler")+`<div class="row sp" style="margin-top:12px"><span class="mut">${L.length} sporcu listeleniyor</span><button data-a="pdfl" data-v="spr"${L.length?"":" disabled"}>PDF al</button></div>`:"";
   $("#s-list").innerHTML=L.length?L.map(s=>`<div class="ath"><button class="who" data-a="openath" data-v="${esc(s.id)}">${avatar(s)}<span><b>${s.av&&s.no!==""?`<em>${esc(s.no)}</em> `:""}${esc(s.ad)}</b><span class="mut sm">${esc(info(s))}</span><span class="tags">${myTeams(s).map(t=>`<i>${esc(t.n)}</i>`).join("")||'<i class="none">Takımsız</i>'}</span></span></button><button data-a="athteam" data-v="${esc(s.id)}">Takıma ekle</button></div>`).join("")
-    :all.length?`<p class="mut" style="padding:20px 0">Aramana uyan sporcu yok.</p>`:`<div class="empty"><h3>Henüz sporcu yok</h3><p>Sporcunun bilgilerini yaz, sonra hangi takımda oynadığını seç. Bir sporcu birden fazla takımda olabilir.</p><button class="cta" data-a="newath">İlk sporcuyu ekle</button><button data-a="bulk">Listeden toplu ekle</button></div>`;
+    :all.length?`<p class="mut" style="padding:20px 0">${U.sq.trim()?"Aramana uyan sporcu yok.":U.smv?"Bu mevkide sporcu yok.":"Bu takımda henüz sporcu yok."}</p>`:`<div class="empty"><h3>Henüz sporcu yok</h3><p>Sporcunun bilgilerini yaz, sonra hangi takımda oynadığını seç. Bir sporcu birden fazla takımda olabilir.</p><button class="cta" data-a="newath">İlk sporcuyu ekle</button><button data-a="bulk">Listeden toplu ekle</button></div>`;
 }
 function athTeam(s){
   TP=new Set(myTeams(s).map(t=>t.id));
@@ -1153,8 +1227,8 @@ function athTeam(s){
   if($("#q-s"))$("#q-s").onclick=()=>busy($("#q-s"),async()=>{const o={...s,tids:[...TP]};await put("sporcu",o);$("#fm").close();render();toast(o.tids.length?`${o.ad}: ${myTeams(o).map(t=>t.n).join(", ")}`:`${o.ad} artık takımsız.`)},m=>$("#q-e").textContent=m);
   open($("#fm"));
 }
-function athForm(s,pre=[]){
-  const nw=!s;s=s||{id:uid(),ad:"",no:"",mv:"",boy:"",kilo:"",dy:"",not:"",av:"",foto:false,tids:pre};let AV=s.av,BIG=null,chg=false;TP=new Set(myTeams(s).map(t=>t.id));
+function athForm(s,pre=[],mv=""){
+  const nw=!s;s=s||{id:uid(),ad:"",no:"",mv:MEVKI.includes(mv)?mv:"",boy:"",kilo:"",dy:"",not:"",av:"",foto:false,tids:pre};let AV=s.av,BIG=null,chg=false;TP=new Set(myTeams(s).map(t=>t.id));
   $("#fm-in").onclick=null;$("#fm-in").innerHTML=`<div class="hd"><h2>${nw?"Sporcu ekle":"Sporcuyu düzenle"}</h2><button data-a="fmclose">Vazgeç</button></div><form id="af" novalidate style="display:grid;gap:14px"><div class="ac ed1"><div class="ph" id="a-ph"></div><div class="row"><button type="button" id="a-fb"></button><button type="button" class="txt bad" id="a-fd">Kaldır</button><input type="file" id="a-file" accept="image/*" hidden></div></div><label>Ad soyad<input id="a-ad" maxlength="60" value="${esc(s.ad)}" autocomplete="off"></label>
   <div class="two"><label>Forma no<input id="a-no" type="number" inputmode="numeric" min="0" max="99" value="${esc(s.no)}"></label><label>Mevki<select id="a-mv"><option value="">Seç</option>${MEVKI.map(m=>`<option ${m===s.mv?"selected":""}>${m}</option>`).join("")}</select></label><label>Doğum yılı<input id="a-dy" type="number" inputmode="numeric" min="1940" max="2030" placeholder="Örneğin: 2009" value="${esc(s.dy)}"></label><label>Boy (cm)<input id="a-boy" type="number" inputmode="numeric" min="100" max="240" value="${esc(s.boy)}"></label><label>Kilo (kg)<input id="a-kilo" type="number" inputmode="decimal" step="0.1" min="20" max="180" value="${esc(s.kilo)}"></label></div>
   <label>Notlar<textarea id="a-not" maxlength="3000" style="min-height:120px" placeholder="Gelişimi, güçlü yönleri, çalışılacak konular">${esc(s.not)}</textarea></label><b>Takıma ekle</b>${tpHtml()}<p class="err" id="a-e" aria-live="polite"></p><button class="cta" id="a-s">Kaydet</button>${nw?`<button type="button" id="a-n">Kaydet ve sıradaki sporcuyu yaz</button>`:`<button type="button" class="bad" data-a="delath" data-v="${esc(s.id)}">Sporcuyu sil</button>`}</form>`;
@@ -1162,7 +1236,7 @@ function athForm(s,pre=[]){
     const E1=m=>$("#a-e").textContent=m,ad=$("#a-ad").value.trim();if(!ad)return E1("Sporcunun adını yaz.");
     const v={};for(const [q,a,b,l] of [["no",0,99,"Forma no 0 ile 99 arasında olmalı."],["dy",1940,new Date().getFullYear(),"Doğum yılını dört haneli yaz, örneğin 2009."],["boy",100,240,"Boyu santimetre olarak yaz, örneğin 195."],["kilo",20,180,"Kiloyu kontrol et."]]){const e=$("#a-"+q);if(e.value===""&&!e.validity.badInput){v[q]="";continue}const n=Number(e.value);if(e.validity.badInput||!(n>=a&&n<=b))return E1(l);v[q]=n}
     busy(btn,async()=>{const o={id:s.id,ad,...v,mv:$("#a-mv").value,not:$("#a-not").value.trim(),av:AV,foto:chg?!!BIG:s.foto,tids:[...TP]};if(chg){if(BIG)await store.putMany([{kind:"foto",id:"s-"+s.id,data:{src:BIG}}]);else if(s.foto)await store.del("foto","s-"+s.id)}await put("sporcu",o);render();
-      if(next){athForm(null,o.tids);toast(`${o.ad} kaydedildi.`)}else{$("#fm").close();toast("Sporcu kaydedildi.")}},E1)};
+      if(next){athForm(null,o.tids,mv);toast(`${o.ad} kaydedildi.`)}else{$("#fm").close();toast("Sporcu kaydedildi.")}},E1)};
   const pv=()=>{$("#a-ph").innerHTML=BIG||AV?`<img src="${esc(BIG||AV)}" alt="">`:`<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21C4 16 7.5 14 12 14S20 16 20 21"/></svg>`;$("#a-fb").textContent=AV?"Fotoğrafı değiştir":"Fotoğraf ekle";$("#a-fd").hidden=!AV};pv();
   if(s.foto)store.one("foto","s-"+s.id).then(r=>{const u=safeImg(r?.src),i=$("#a-ph img");if(u&&i&&!chg&&$("#a-ph").dataset.i===s.id)i.src=u}).catch(()=>{});$("#a-ph").dataset.i=s.id;
   $("#a-fb").onclick=()=>$("#a-file").click();$("#a-fd").onclick=()=>{AV="";BIG=null;chg=true;pv()};
@@ -1172,20 +1246,20 @@ function athForm(s,pre=[]){
   open($("#fm"));if(nw)$("#a-ad").focus();
 }
 function fillTeam(){
-  const t=S.takim.get(U.tkm),L=aths(s=>!s.tids.includes(t.id));if(!L.length)return athForm(null,[t.id]);
+  const t=S.takim.get(U.tkm),L=aths(s=>!s.tids.includes(t.id));if(!L.length)return athForm(null,[t.id],U.tmv);
   const P=new Set();$("#fm-in").innerHTML=`<div class="hd"><div><h2>Sporcu ekle</h2><p class="mut">${esc(t.n)} takımına</p></div><button data-a="fmclose">Vazgeç</button></div><button id="z-n">Yeni sporcu yaz</button><b>Kayıtlı sporculardan seç</b><div class="pick" id="z-l" style="max-height:44vh">${L.map(s=>`<button type="button" data-z="${esc(s.id)}" aria-pressed="false"><span>${s.no===""?"":`<b>${esc(s.no)}</b> `}${esc(s.ad)}</span><span class="mut sm">${esc(myTeams(s).map(q=>q.n).join(", ")||"Takımsız")}</span></button>`).join("")}</div><p class="err" id="z-e" aria-live="polite"></p><button class="cta" id="z-s">Seçtiklerimi ekle</button>`;
   $("#fm-in").onclick=e=>{const b=e.target.closest("[data-z]");if(!b)return;const k=b.dataset.z,h=!P.has(k);h?P.add(k):P.delete(k);b.setAttribute("aria-pressed",h);b.style.background=h?"var(--blue)":"";b.style.color=h?"#fff":"";b.lastElementChild.style.color=h?"#fff":"";$("#z-s").textContent=P.size?`${P.size} sporcuyu ekle`:"Seçtiklerimi ekle"};
-  $("#z-n").onclick=()=>athForm(null,[t.id]);
+  $("#z-n").onclick=()=>athForm(null,[t.id],U.tmv);
   $("#z-s").onclick=()=>{if(!P.size)return $("#z-e").textContent="Önce listeden sporcu seç.";busy($("#z-s"),async()=>{const R=[...P].map(k=>{const s=S.sporcu.get(k);return{...s,tids:[...s.tids,t.id]}});await store.putMany(R.map(r=>({kind:"sporcu",id:r.id,data:r})));R.forEach(r=>S.sporcu.set(r.id,r));$("#fm").close();render();toast(`${R.length} sporcu ${t.n} takımına eklendi.`)},m=>$("#z-e").textContent=m)};
   open($("#fm"));
 }
 function parseList(s){return s.split(/\r?\n/).map(l=>l.trim()).filter(Boolean).map(l=>{
   const c=(/[\t;]/.test(l)?l.split(/[\t;]/):l.split(",")).map(x=>x.trim()),n=x=>x===undefined||x===""?"":Number(String(x).replace(",","."));
   if(c.length<2||!/^\d{0,2}$/.test(c[0])||!c[1])return null;
-  const m=MEVKI.find(q=>low(q)===low(c[2]))||(low(c[2])==="orta"?"Orta oyuncu":low(c[2])==="çapraz"?"Pasör çaprazı":""),b=n(c[3]),k=n(c[4]);
+  const m=mevkiBul(c[2]),b=n(c[3]),k=n(c[4]);
   return{no:c[0]===""?"":+c[0],ad:c[1].slice(0,60),mv:m,boy:b>=100&&b<=240?b:"",kilo:k>=20&&k<=180?k:"",dy:(y=>y>=1940&&y<=2030?y:"")(n(c[5])),not:"",av:"",foto:false}})}
-function bulkForm(){
-  TP=new Set(S.takim.has(U.stm)?[U.stm]:[]);
+function bulkForm(pre){
+  TP=new Set(pre||(S.takim.has(U.stm)?[U.stm]:[]));
   $("#fm-in").onclick=null;$("#fm-in").innerHTML=`<div class="hd"><h2>Listeden toplu ekle</h2><button data-a="fmclose">Vazgeç</button></div><p>Her satıra bir sporcu yaz: forma no, ad soyad, mevki, boy, kilo, doğum yılı. Excel'den kopyalayıp da yapıştırabilirsin.</p><label>Liste<textarea id="b-t" style="min-height:200px" placeholder="7, Ad Soyad, Smaçör, 195, 85, 2009"></textarea></label><b>Hepsini takıma ekle</b>${tpHtml()}<p class="err" id="b-e" aria-live="polite"></p><button class="cta" id="b-s">Ekle</button>`;
   $("#b-s").onclick=()=>{const L=parseList($("#b-t").value),bad=L.findIndex(x=>!x);if(!L.length)return $("#b-e").textContent="Liste boş.";if(bad>=0)return $("#b-e").textContent=`${bad+1}. satır okunamadı. Virgülle ayırdığını kontrol et.`;
     busy($("#b-s"),async()=>{const R=L.map(x=>({id:uid(),...x,tids:[...TP]}));await store.putMany(R.map(r=>({kind:"sporcu",id:r.id,data:r})));R.forEach(r=>S.sporcu.set(r.id,r));$("#fm").close();render();toast(`${R.length} sporcu eklendi.`)},m=>$("#b-e").textContent=m)};
@@ -1273,7 +1347,7 @@ const A={
   newteam:()=>teamForm(),renteam:()=>teamForm(S.takim.get(U.tkm)),
   delteam:async()=>{const t=S.takim.get(U.tkm),n=aths(s=>s.tids.includes(t.id));const v=await choose("Takımı sil",`${t.n} takımı silinecek. ${n.length?`${n.length} sporcusu Sporcular bölümünde kalır. `:""}Antrenman kayıtları da kalır, haftalık programları silinir.`,[{t:"Takımı sil",v:1,c:"bad"}]);if(!v)return;
     try{const R=n.map(s=>({...s,tids:s.tids.filter(k=>k!==t.id)}));if(R.length)await store.putMany(R.map(r=>({kind:"sporcu",id:r.id,data:r})));R.forEach(r=>S.sporcu.set(r.id,r));for(const [k,o] of [...S.program])if(o.tk===t.id){await store.del("antrenman",k);S.program.delete(k)}await store.del("takim",t.id);S.takim.delete(t.id);if(U.tm===t.id)U.tm="";if(U.otm===t.id)U.otm="";render()}catch(e){render();toast(why(e))}},
-  newath:()=>athForm(null,S.takim.has(U.stm)?[U.stm]:[]),openath:v=>athCard(S.sporcu.get(v)),athteam:v=>athTeam(S.sporcu.get(v)),fill:fillTeam,stm:v=>{U.stm=v;rSpr()},totkm:()=>{$("#fm").close();go("tkm")},tp:(v,b)=>{TP.has(v)?TP.delete(v):TP.add(v);b.setAttribute("aria-pressed",TP.has(v))},editath:v=>athForm(S.sporcu.get(v)),delath:v=>{$("#fm").close();remove("sporcu",v,"Sporcu silindi.")},bulk:bulkForm,
+  newath:()=>athForm(null,S.takim.has(U.stm)?[U.stm]:[],U.smv),smv:v=>{U.smv=v;rSpr()},tmv:v=>{U.tmv=v;rTkm()},pdfl:listeForm,bulkteam:()=>bulkForm([U.tkm]),openath:v=>athCard(S.sporcu.get(v)),athteam:v=>athTeam(S.sporcu.get(v)),fill:fillTeam,stm:v=>{U.stm=v;rSpr()},totkm:()=>{$("#fm").close();go("tkm")},tp:(v,b)=>{TP.has(v)?TP.delete(v):TP.add(v);b.setAttribute("aria-pressed",TP.has(v))},editath:v=>athForm(S.sporcu.get(v)),delath:v=>{$("#fm").close();remove("sporcu",v,"Sporcu silindi.")},bulk:()=>bulkForm(),
   rng:v=>{U.rng=v;rOzt()},otm:v=>{U.otm=v;rOzt()},settings,backup,restore:()=>{$("#fm").close();$("#bk-file").click()},fmclose:()=>$("#fm").close(),
   logout:async()=>{await sb.auth.signOut({scope:"local"});mem.del("antd-draft");mem.del("antd-sess");location.reload()}
 };
