@@ -87,7 +87,7 @@ main{max-width:1180px;margin:0 auto;padding:22px 16px 48px}
 #nav{position:fixed;z-index:5;left:0;right:0;bottom:0;margin:0;gap:0;background:var(--card);border-top:1px solid var(--line);padding:4px 4px calc(4px + env(safe-area-inset-bottom,0px))}
 #nav button{flex:1;flex-direction:column;gap:2px;justify-content:center;min-height:54px;padding:0;font-size:13px;color:var(--mut);border-radius:10px}
 #nav button[aria-current=page]{color:var(--link);box-shadow:none}#nav svg{stroke-width:1.700}#nav button[aria-current=page] svg{stroke-width:2.200}header{min-height:62px}main{padding-bottom:110px}}
-@media(max-width:600px){#nav [data-v=ciz],#nav [data-v=tkm],#nav [data-v=ozt]{display:none}}
+@media(min-width:1121px){#mnb{display:none!important}}@media(max-width:1120px){#nav .gn,#gear{display:none}#nav #mnb.on{color:var(--link)}#mnb.on svg{stroke-width:2.200}}
 </style>
 <div id="app" hidden>
 <header>
@@ -98,10 +98,11 @@ main{max-width:1180px;margin:0 auto;padding:22px 16px 48px}
     <button data-a="tab" data-v="gun"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10H21M8 3V7M16 3V7"/></svg>Takvim</button>
     <button data-a="tab" data-v="icr"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.5H15V4M9 10H15M9 14H15M9 18H12"/></svg>İçerik</button>
     <button data-a="tab" data-v="drl"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="16" rx="1"/><rect x="14" y="4" width="7" height="16" rx="1"/><path d="M3 12H10M14 12H21"/></svg>Driller</button>
-    <button data-a="tab" data-v="ciz"><svg viewBox="0 0 24 24"><path d="M4 20L5 15L16 4L20 8L9 19Z M14 6L18 10"/></svg>Çizim</button>
-    <button data-a="tab" data-v="spr"><svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4"/><path d="M4 21C4 16 7.5 14 12 14S20 16 20 21"/></svg>Sporcular</button>
-    <button data-a="tab" data-v="tkm"><svg viewBox="0 0 24 24"><path d="M8 3L3 6L5 11L7 10V21H17V10L19 11L21 6L16 3C15 6 9 6 8 3Z"/></svg>Takımlar</button>
-    <button data-a="tab" data-v="ozt"><svg viewBox="0 0 24 24"><path d="M4 20V11M10 20V4M16 20V14M21 20H3"/></svg>Özet</button>
+    <button class="gn" data-a="tab" data-v="ciz"><svg viewBox="0 0 24 24"><path d="M4 20L5 15L16 4L20 8L9 19Z M14 6L18 10"/></svg>Çizim</button>
+    <button class="gn" data-a="tab" data-v="spr"><svg viewBox="0 0 24 24"><circle cx="12" cy="7.5" r="4"/><path d="M4 21C4 16 7.5 14 12 14S20 16 20 21"/></svg>Sporcular</button>
+    <button class="gn" data-a="tab" data-v="tkm"><svg viewBox="0 0 24 24"><path d="M8 3L3 6L5 11L7 10V21H17V10L19 11L21 6L16 3C15 6 9 6 8 3Z"/></svg>Takımlar</button>
+    <button class="gn" data-a="tab" data-v="ozt"><svg viewBox="0 0 24 24"><path d="M4 20V11M10 20V4M16 20V14M21 20H3"/></svg>Özet</button>
+    <button id="mnb" data-a="menu" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M4 6.500H20M4 12H20M4 17.500H20"/></svg>Menü</button>
   </nav>
   <button id="gear" data-a="settings" aria-label="Ayarlar"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7H13M19 7H20M4 17H5M11 17H20"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg></button>
 </header>
@@ -340,9 +341,18 @@ dialog .in{padding:18px;display:grid;gap:14px}dialog .hd{display:flex;gap:10px;a
 #toast:not(:popover-open){display:none}
 #toast{position:fixed;z-index:20;inset:12px auto auto 50%;transform:translateX(-50%);pointer-events:none;background:var(--deep);color:#fff;border-radius:12px;padding:10px 10px 10px 16px;display:flex;gap:12px;align-items:center;width:max-content;max-width:92vw;border:1px solid #ffffff40;margin:0}
 #toast button{pointer-events:auto;min-height:36px;background:#fff;color:#c40813;border:0}
+#mn .in{gap:12px;padding:16px 14px calc(12px + env(safe-area-inset-bottom,0px))}
+.mg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.mg button{display:grid;justify-items:center;align-content:start;gap:8px;min-height:94px;padding:15px 4px 9px;border-color:transparent;background:var(--soft);font-size:15px;font-weight:600;line-height:1.2;text-wrap:balance}
+.mg .ic{width:27px;height:27px;stroke-width:1.700;color:var(--link)}.mg [aria-current]{border-color:var(--link);color:var(--link)}
+.me{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.me b{flex:100%;font-size:15px;font-weight:600;color:var(--mut)}.me button{flex:1 1 70px;padding:0 6px}
+.mf{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding-top:10px}.mf button{display:flex;align-items:center;gap:9px}
+@media(min-width:641px){#mn{width:430px;margin:auto 12px calc(76px + env(safe-area-inset-bottom,0px)) auto}}
+@media(max-width:1120px){.hg{grid-template-columns:minmax(0,1fr)!important}.hg .df{display:none}}
 </style>
 <dialog id="pl"><div class="in" id="pl-in"></div></dialog>
 <dialog id="fm"><div class="in" id="fm-in"></div></dialog>
+<dialog id="mn" aria-label="Menü"><div class="in" id="mn-in"></div></dialog>
 <div id="toast" popover="manual" aria-live="polite"></div>
 <input type="file" id="pdf-file" accept="application/pdf,.pdf" hidden>
 <input type="file" id="logo-file" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden>
@@ -843,15 +853,27 @@ async function logoYukle(b){
 const moves=d=>d.items.length&&d.steps.some(x=>Object.keys(x.m).length);
 const buHafta=()=>{const h=[monday(iso(new Date())),BAS].sort().pop();return[h,teams().reduce((n,t)=>n+prog(t.id,h).filter(x=>x.t==="antrenman").length,0)]};
 const KISA=[["gun-program","Haftalık program","gun",()=>{const [h,n]=buHafta();return n?`${weekName(h)}, ${n} antrenman`:"Bu haftaya antrenman yaz"}],["gun-mac","Maç takvimi","mac",()=>{const m=trainings(iso(new Date())).find(q=>q.x.t==="mac");return m?`Sıradaki: ${fmt(m.g,{day:"numeric",month:"long"})}${m.x.n?", "+m.x.n:""}`:"Maçlarını ekle"}],["icr","Antrenman içerikleri","icr",()=>S.sablon.size?`${S.sablon.size} hazır içerik`:"İlk içeriğini yaz"],["drl","Driller","drl",()=>S.drill.size?`${S.drill.size} drill kayıtlı`:"Arşivini başlat"],["ciz","Sahada drill çiz","ciz",()=>"Çiz, animasyon olsun"],["spr","Sporcular","spr",()=>S.sporcu.size?`${S.sporcu.size} sporcu`:"Sporcularını ekle"],["tkm","Takımlar","tkm",()=>S.takim.size?`${S.takim.size} takım, kadro listeleri`:"Takımlarını ekle"],["ozt","Özet","ozt",()=>"Neyi ne kadar yaptırdın"]];
-const ikon=v=>v==="mac"?'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4H17V9A5 5 0 0 1 7 9ZM7 5.500H4V7A3.500 3.500 0 0 0 7.500 10.500M17 5.500H20V7A3.500 3.500 0 0 1 16.500 10.500M12 14V18M8 20.500H16"/></svg>':$(`#nav [data-v=${v}] svg`).outerHTML.replace("<svg",'<svg class="ic" aria-hidden="true"');
+const ikon=v=>v==="pln"?'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10H21M8 3V7M16 3V7M8.500 15.500L11 18L15.500 13.500"/></svg>':v==="mac"?'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4H17V9A5 5 0 0 1 7 9ZM7 5.500H4V7A3.500 3.500 0 0 0 7.500 10.500M17 5.500H20V7A3.500 3.500 0 0 1 16.500 10.500M12 14V18M8 20.500H16"/></svg>':$(`#nav [data-v=${v}] svg`).outerHTML.replace("<svg",'<svg class="ic" aria-hidden="true"');
 const kunye=`<p class="kl"><svg viewBox="-.27 -.27 .75 .54" aria-hidden="true">${ayYildiz(0,0,1)}</svg><span>${KULUP}<br>ve Millî Takım Antrenörü</span></p>`;
+/* alt çubuktaki Menü: çubukta yeri olmayan her şey buradan açılır */
+const MENU=[["gun-program","Haftalık program","gun"],["gun-mac","Maç takvimi","mac"],["gun-icerik","Antrenman planları","pln"],["icr","Antrenman içerikleri","icr"],["drl","Driller","drl"],["ciz","Drill çiz","ciz"],["spr","Sporcular","spr"],["tkm","Takımlar","tkm"],["ozt","Özet","ozt"]],MEK={ath:["spr","Sporcu"],mac:["gun-mac","Maç"],icr:["icr","İçerik"],team:["tkm","Takım"]};
+function menu(){
+  const s=U.tab==="gun"?"gun-"+U.mod:U.tab;
+  $("#mn-in").innerHTML=`<div class="mg">${MENU.map(([v,n,i])=>`<button data-a="mngo" data-v="${v}"${v===s?' aria-current="page"':""}>${ikon(i)}${n}</button>`).join("")}</div>
+  <div class="me"><b>Yeni ekle</b>${Object.entries(MEK).map(([k,v])=>`<button data-a="mnek" data-v="${k}">${v[1]}</button>`).join("")}</div>
+  <div class="mf"><button data-a="mnset"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7H13M19 7H20M4 17H5M11 17H20"/><circle cx="16" cy="7" r="2.6"/><circle cx="8" cy="17" r="2.6"/></svg>Ayarlar</button><button data-a="mnclose">Kapat</button></div>`;
+  open($("#mn"));$("#mn").scrollTop=0;
+}
+$("#mn").addEventListener("click",e=>{if(e.target===$("#mn"))$("#mn").close()});
+/* yarım kalan plan varsa önce tab() onu kaydeder, kaydedemezse yerinden ayrılmaz */
+async function mnGit(v){$("#mn").close();const [t,m]=v.split("-");if(m)setMod(m);await A.tab(t);return U.tab===t}
 function rAna(){
   const now=new Date(),t=iso(now),hm=`${p2(now.getHours())}:${p2(now.getMinutes())}`,L=trainings(t).filter(q=>q.g>t||!q.x.s||(q.x.b||q.x.s)>=hm).slice(0,6);
   let last="";const rows=L.map(q=>{const ft=FIT(q.x),c=q.x.t==="antrenman"&&!ft?contOf(q.t,q.g,q.x):null,ok=ft?S.pdf.has(q.x.pdf):full(c),h=q.g!==last?`<h4>${q.g===t?"Bugün, ":q.g===plus(t,1)?"Yarın, ":""}${fmt(q.g,{day:"numeric",month:"long",weekday:"long"})}</h4>`:"";last=q.g;
     return`${h}<button class="nx ${q.x.t}${FIT(q.x)}" data-a="next" data-v="${esc(q.x.id)}" data-t="${esc(q.t)}"><b>${esc(q.x.s||"–")}</b><span><strong>${esc(S.takim.get(q.t).n)}</strong>${esc([q.x.n,q.x.y].filter(Boolean).join(", ")||TUR[q.x.t])}</span><i class="${q.x.t==="mac"?"m":ok?"ok":""}">${q.x.t==="mac"?"Maç":ft?(ok?"PDF hazır":"PDF ekle"):ok?esc(c.ic||"İçerik hazır"):"İçerik yaz"}</i></button>`}).join("");
   $("#v-ana").innerHTML=`<div class="hero"><div class="ht">${kunye}<h2><span class="hg1">Hoş geldin,</span> ${imza("Samet")}</h2><p class="gn">${fmt(t,{day:"numeric",month:"long",weekday:"long"})}</p><div class="row"><button class="cta" data-a="home" data-v="${S.takim.size?"gun-program":"tkm"}">${S.takim.size?"Haftalık programı aç":"Takımlarını ekle"}</button><button data-a="home" data-v="ciz">Drill çiz</button></div></div></div>
   <div class="hg"><div><h3>Sıradaki</h3>${rows||`<div class="empty" style="margin-top:12px"><p>${S.takim.size?"Programda sıradaki antrenman ya da maç yok.":"Önce takımlarını ekle, sonra haftalık programı yaz."}</p><button class="cta" data-a="home" data-v="${S.takim.size?"gun-program":"tkm"}">${S.takim.size?"Haftalık programı yaz":"Takım ekle"}</button></div>`}</div>
-  <div><h3>Defterin</h3><div class="ks">${KISA.map(([v,n,i,f])=>`<button data-a="home" data-v="${v}">${ikon(i)}<span><b>${n}</b><small>${esc(f())}</small></span></button>`).join("")}</div></div></div>`;
+  <div class="df"><h3>Defterin</h3><div class="ks">${KISA.map(([v,n,i,f])=>`<button data-a="home" data-v="${v}">${ikon(i)}<span><b>${n}</b><small>${esc(f())}</small></span></button>`).join("")}</div></div></div>`;
 }
 
 /* ---------- günlük ---------- */
@@ -1567,8 +1589,10 @@ async function restore(f){
 /* ---------- gezinme ve olaylar ---------- */
 const R={ana:rAna,icr:rIcr,pln:rPln,gun:rGun,drl:rDrl,ciz:rCiz,spr:rSpr,tkm:rTkm,ozt:rOzt};
 function render(){R[U.tab]()}
-function go(t){if(t==="pln"&&!["pln","ciz"].includes(U.tab))PL.back=U.tab;U.tab=t;document.body.classList.toggle("oncourt",t==="ciz");for(const k in R)$("#v-"+k).hidden=k!==t;document.querySelectorAll("#nav button").forEach(b=>b.dataset.v===(t==="pln"?((PL.edit?F:rec(PL.id))?.tur==="sablon"?"icr":"gun"):t)?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));render()}
+function go(t){if(t==="pln"&&!["pln","ciz"].includes(U.tab))PL.back=U.tab;U.tab=t;document.body.classList.toggle("oncourt",t==="ciz");for(const k in R)$("#v-"+k).hidden=k!==t;document.querySelectorAll("#nav button").forEach(b=>b.dataset.v===(t==="pln"?((PL.edit?F:rec(PL.id))?.tur==="sablon"?"icr":"gun"):t)?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));$("#mnb").classList.toggle("on",["ciz","spr","tkm","ozt"].includes(t));render()}
 const A={
+  menu,mnclose:()=>$("#mn").close(),mngo:mnGit,mnset:()=>{$("#mn").close();settings()},
+  mnek:async v=>{if(!await mnGit(MEK[v][0]))return;A[{ath:"newath",mac:"macnew",icr:"newicr",team:"newteam"}[v]]()},
   tab:async v=>{if(U.tab==="pln"&&PL.edit&&F){if(PL.dirty&&!planEmpty()){const m=planCheck();if(m)return toast(m);try{await planSave();toast("Plan kaydedildi.")}catch(e){return toast(why(e))}}mem.del("antd-sess");F=null;PL.edit=PL.dirty=false}go(v);scrollTo(0,0)},week:v=>{if(U.mod==="mac"){const x=day(U.mg);x.setMonth(x.getMonth()+Math.sign(+v));const k=iso(x);U.mg=k<BAS.slice(0,8)+"01"?U.mg:k;return rGun()}const g=plus(U.g,+v);U.g=g<BAS&&U.g>=BAS?BAS:g;rGun()},today:()=>{U.g=nowG();U.mg=U.g.slice(0,8)+"01";rGun()},mtm:v=>{U.mtm=v;rGun()},macnew:(v)=>macForm(null,v),macopen:v=>{const q=maclar().find(q=>q.x.id===v);if(q)macForm(q)},macgun:async v=>{const L=maclar().filter(q=>q.g===v);if(!L.length)return macForm(null,v);if(L.length===1)return macForm(L[0]);const k=await choose(fmt(v,{day:"numeric",month:"long",weekday:"long"}),"",[...L.map(q=>({t:[q.x.s,S.takim.get(q.t).n,q.x.n].filter(Boolean).join(", "),v:q})),{t:"Bu güne maç ekle",v:"yeni",c:"cta"}]);if(k)k==="yeni"?macForm(null,v):macForm(k)},mod:v=>{setMod(v);rGun()},ptm:v=>{U.ptm=v;mem.set("antd-tid",v);rGun()},padd:v=>progForm(null,v),pedit:v=>{const h=monday(U.g),x=prog(U.ptm,h).find(y=>y.id===v);x.t==="antrenman"?openTr(U.ptm,plus(h,x.g),x):progForm(x)},next:(v,b)=>{const q=trainings("0").find(q=>q.x.id===v&&q.t===b.dataset.t);if(!q)return;U.ptm=q.t;U.g=q.g;if(q.x.t==="mac"){setMod("mac");U.mg=q.g.slice(0,8)+"01";U.mtm="";go("gun");return scrollTo(0,0)}setMod("program");openTr(q.t,q.g,q.x)},home:v=>{const [t,m]=v.split("-");if(m)setMod(m);go(t);scrollTo(0,0)},
   tropen:v=>{const a=rec(v),x=progOf(a);x&&FIT(x)&&!full(a)?fitView(a.tid,a.g,x):planView(v)},
   openicr:planView,newicr:()=>planEdit({id:uid(),tur:"sablon",ad:"",items:[],not:""}),place:v=>placeForm(S.sablon.get(v)),
