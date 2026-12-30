@@ -130,14 +130,23 @@ main{max-width:1180px;margin:0 auto;padding:22px 16px 48px}
 .off{border-radius:10px;padding:9px 12px;min-height:44px;font-weight:500}
 @media(min-width:1000px){.prog{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;border:0}.pd{grid-template-columns:minmax(0,1fr) 44px;border:1px solid var(--line);border-radius:10px;padding:10px;align-content:start}.pd .es{grid-column:1/-1;order:3}.pe b{display:block}}
 .seg button{line-height:1.2;min-height:48px}
-.mnx{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center;width:100%;text-align:left;margin-top:16px;padding:16px 18px;border:0;border-radius:10px;background:#1d0c10;color:#fff;font-weight:500;box-shadow:inset 8px 0 0 #e30a17;padding-left:26px}.mnx strong{display:block;font-size:22px;font-weight:640;font-stretch:112%;letter-spacing:-.02em;line-height:1.15;margin:2px 0}.mnx small{font-size:14px;color:#f3cfcc}
-.mk{background:#d90a16;border-radius:10px;padding:12px 12px;font-weight:800;font-size:17px;line-height:1.1;text-align:center;max-width:92px}
+.kk{display:grid;gap:10px;width:100%;text-align:center;padding:12px 12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);font-weight:500}
+.kk-u{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;font-size:14px;color:var(--mut)}
+.kk-r{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center}
+.kk-t{display:grid;gap:2px;overflow-wrap:anywhere}.kk-t strong{font-weight:700;font-size:16px;line-height:1.2}.kk-t.biz strong{color:var(--link)}.kk-t small{font-size:13px;color:var(--mut)}
+.kk-t:first-child{text-align:right}.kk-t:last-child{text-align:left}
+.kk-s{font:700 22px/1 "Archivo Narrow","Arial Narrow",sans-serif;background:var(--ink);color:var(--bg);border-radius:8px;padding:9px 10px;min-width:64px}
+.kk-e{display:grid;grid-template-columns:1fr 1fr;gap:96px}.kk-e i{font-style:normal;font-size:12px;font-weight:700;color:var(--mut)}.kk-e i:first-child{text-align:right}.kk-e i:last-child{text-align:left}.kk-e i.biz{color:var(--link)}
+.kk-y{font-size:13px;color:var(--mut)}
+.kk.mnx{margin-top:16px;border:0;background:#1d0c10;color:#fff;padding:16px 14px 18px;box-shadow:inset 0 6px 0 #e30a17}.mnx .kk-u,.mnx .kk-t small,.mnx .kk-y,.mnx .kk-e i{color:#f3cfcc}.mnx .kk-t strong{font-size:19px;color:#fff}.mnx .kk-t.biz strong,.mnx .kk-e i.biz{color:#ff7a80}.mnx .kk-s{background:#d90a16;color:#fff;font-size:26px}
+.mk{background:#d90a16;color:#fff;border-radius:8px;padding:4px 10px;font-weight:800}
+
 .cal{margin-top:12px}.cw,.cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.cw{margin-bottom:5px}.cw span{text-align:center;font-size:14px;font-weight:600;color:var(--mut)}
 .cd{display:flex;flex-direction:column;gap:3px;align-items:stretch;justify-content:flex-start;min-height:clamp(62px,11vw,104px);padding:6px 6px 7px;border:1px solid var(--line);border-radius:10px;text-align:left;font-weight:500;background:var(--card);overflow:hidden}
 .cd>b{font:700 20px/1 "Archivo Narrow","Arial Narrow",sans-serif}.cd.x{border-color:transparent;background:none;color:var(--mut);opacity:.5}.cd.now{border:2px solid #e30a17}
-.cd.m{background:#d90a16;border-color:#e30a17;color:#fff}.cd span{font:700 14px/1.15 "Archivo Narrow","Arial Narrow",sans-serif;overflow-wrap:anywhere}.cd em{display:block;font-style:normal;font-weight:700;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cd i{font-style:normal}
+.cd.m{background:#d90a16;border-color:#e30a17;color:#fff}.cd.m.dp{background:var(--card);border:2px solid #e30a17;color:var(--ink)}.mlj{display:flex;gap:16px;margin-top:8px;font-size:13px;color:var(--mut)}.mlj span{display:flex;align-items:center;gap:6px}.mlj s{width:14px;height:14px;border-radius:4px;background:#d90a16}.mlj s.dp{background:none;border:2px solid #e30a17}.cd span{font:700 14px/1.15 "Archivo Narrow","Arial Narrow",sans-serif;overflow-wrap:anywhere}.cd em{display:block;font-style:normal;font-weight:700;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cd i{font-style:normal}
 @media(max-width:700px){.cd{padding:5px 4px;border-radius:8px}.cd em,.cd i{display:none}.cd span{font-size:13px}.cw,.cg{gap:4px}}
-.ml{margin-top:18px;border-top:1px solid var(--line)}.mm{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:11px 2px;font-weight:500}.mm .d{font:700 28px/1 "Archivo Narrow","Arial Narrow",sans-serif;color:var(--link)}.mm .d small{display:block;font:500 13px/1.3 Archivo,sans-serif;color:var(--mut)}.mm strong{display:block;font-weight:700}.mm span small{color:var(--mut);font-size:14px}.mm>b{font:700 22px/1 "Archivo Narrow","Arial Narrow",sans-serif}
+.ml{margin-top:18px;display:grid;gap:10px}@media(min-width:900px){.ml{grid-template-columns:1fr 1fr}}
 .sess{border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden;margin-top:14px}
 .sess>.top{display:flex;gap:12px;align-items:baseline;padding:14px 16px 10px}.sess>.top .mut{margin-left:auto;white-space:nowrap}
 .it{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:left;border:0;border-top:1px solid var(--line);border-radius:0;padding:10px 16px;font-weight:400;background:none}
@@ -902,7 +911,7 @@ const TUR={antrenman:"Antrenman",mac:"Maç",yemek:"Yemek",izin:"İzin",diger:"Di
 const FIT=x=>x.t==="antrenman"&&/f[iı]tness|a[ğg][ıi]rl[ıi]k/.test(low(x.n))?" fit":""; /* fitness ayrı renkte, bütün salonlar aynı renkte */
 const HAZIR={antrenman:["Ahmet Göksu","Beştepe","Başkent","Çadır","Fitness"],mac:[],yemek:["Kahvaltı","Öğle yemeği","Akşam yemeği"],izin:[],diger:["Toplantı","Video analizi","Yolculuk"]};
 const PDFID=/^pdf-[a-z0-9]{1,40}$/,SAAT=/^([01]\d|2[0-3]):[0-5]\d$/,GUN=["Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi","Pazar"];
-const normP=o=>({tur:"program",tk:String(o.tk??""),h:String(o.h??""),e:(Array.isArray(o.e)?o.e:[]).slice(0,150).map(x=>({id:String(x.id??uid()),g:num(x.g,0,6,0),t:TUR[x.t]?x.t:"diger",s:SAAT.test(x.s)?x.s:"",b:SAAT.test(x.b)?x.b:"",n:String(x.n??"").slice(0,80),...(x.t==="mac"?{y:String(x.y??"").slice(0,60),...(x.f?{f:String(x.f).slice(0,120),fo:String(x.fo??"").slice(0,120)}:{})}:{}),...(PDFID.test(x.pdf||"")?{pdf:x.pdf}:{})})),items:[],g:"",not:""});
+const normP=o=>({tur:"program",tk:String(o.tk??""),h:String(o.h??""),e:(Array.isArray(o.e)?o.e:[]).slice(0,150).map(x=>({id:String(x.id??uid()),g:num(x.g,0,6,0),t:TUR[x.t]?x.t:"diger",s:SAAT.test(x.s)?x.s:"",b:SAAT.test(x.b)?x.b:"",n:String(x.n??"").slice(0,80),...(x.t==="mac"?{y:String(x.y??"").slice(0,60),...(/^[ED]$/.test(x.ev)?{ev:x.ev}:{}),...(x.f?{f:String(x.f).slice(0,120),fo:String(x.fo??"").slice(0,120)}:{})}:{}),...(PDFID.test(x.pdf||"")?{pdf:x.pdf}:{})})),items:[],g:"",not:""});
 const pid=(t,h)=>`prg-${t}-${h}`,prog=(t,h)=>S.program.get(pid(t,h))?.e||[];
 const weekName=h=>{const e=plus(h,6),o={day:"numeric",month:"long"};return h.slice(0,7)===e.slice(0,7)?`${day(h).getDate()}\u00a0–\u2060\u00a0${fmt(e,o).replace(" ","\u00a0")}`:`${fmt(h,o)} – ${fmt(e,o)}`};
 async function putProg(t,h,e){
@@ -941,17 +950,25 @@ addEventListener("resize",()=>{if($("#em").open)$("#em").close()});
 /* ---------- maç takvimi ---------- */
 /* bir takım adı birden fazla lig takımını kapsıyorsa (Yıldız-Genç A) maçta hangisi olduğu yazar */
 const macTk=q=>{const t=S.takim.get(q.t),k=q.x.f?.split("|")[0];return k&&Object.hasOwn(FK,k)&&Object.keys(FK).filter(z=>fkTakim(z)?.id===t.id).length>1?FK[k][0]:t.n};
+/* ev sahibi solda, deplasman sağda; bilinmiyorsa bizim takım solda ve etiket yazmaz */
+const macEv=x=>{const v=x.ev||x.f?.split("|")[1];if(v==="E"||v==="D")return v;const y=low(x.y||"").trim();return y==="ev sahibi"?"E":y==="deplasman"?"D":""};
+const macSalon=x=>/^(ev sahibi|deplasman)$/i.test(x.y||"")?"":x.y||"";
+function macKart(q,cls,ust){
+  const ev=macEv(q.x),tk=macTk(q),biz=`<span class="kk-t biz"><strong>TVF Spor Lisesi</strong><small>${esc(tk)}</small></span>`,rk=`<span class="kk-t"><strong>${esc(q.x.n||"Rakip yazılmadı")}</strong></span>`,[a,b]=ev==="D"?[rk,biz]:[biz,rk];
+  return`<button class="kk ${cls}" data-a="macopen" data-v="${esc(q.x.id)}"><span class="kk-u">${ust}</span><span class="kk-r">${a}<b class="kk-s">${esc(q.x.s||"–")}</b>${b}</span>${ev?`<span class="kk-e"><i class="${ev==="E"?"biz":""}">Ev sahibi</i><i class="${ev==="D"?"biz":""}">Deplasman</i></span>`:""}<span class="kk-y"><b>Salon:</b> ${esc(macSalon(q.x)||"henüz belli değil")}</span></button>`;
+}
 const maclar=()=>trainings("0").filter(q=>q.x.t==="mac"&&(!U.mtm||q.t===U.mtm));
 const kalan=(g,t)=>{const n=Math.round((day(g)-day(t))/864e5);return n===0?"Bugün":n===1?"Yarın":`${n} gün kaldı`};
 function rMac(today){
   if(!S.takim.has(U.mtm))U.mtm="";
   $("#m-teams").innerHTML=S.takim.size?chip("mtm","",U.mtm,"Bütün takımlar")+teams().map(t=>chip("mtm",t.id,U.mtm,t.n)).join(""):"";
   const L=maclar(),ay=U.mg.slice(0,7),A1=L.filter(q=>q.g.slice(0,7)===ay),nx=L.find(q=>q.g>=today),f=monday(U.mg),son=day(U.mg);son.setMonth(son.getMonth()+1);const n=Math.ceil((Math.round((son-day(f))/864e5))/7)*7;
-  $("#m-body").innerHTML=(nx?`<button class="mnx" data-a="macopen" data-v="${esc(nx.x.id)}"><span class="mk">${kalan(nx.g,today)}</span><span><small>Sıradaki maç, ${esc(macTk(nx))}</small><strong>${esc(nx.x.n||"Rakip yazılmadı")}</strong><small>${esc([fmt(nx.g,{day:"numeric",month:"long",weekday:"long"}),nx.x.s,nx.x.y].filter(Boolean).join(", "))}</small></span></button>`:"")+
+  $("#m-body").innerHTML=(nx?macKart(nx,"mnx",`<span class="mk">${kalan(nx.g,today)}</span><span>Sıradaki maç, ${esc(fmt(nx.g,{day:"numeric",month:"long",weekday:"long"}))}</span>`):"")+
   `<div class="row sp" style="margin-top:20px"><h3>${A1.length?`Bu ay ${A1.length} maç`:"Bu ay maç yok"}</h3><button class="cta" data-a="macnew">Maç ekle</button></div>
   <div class="cal"><div class="cw">${["Pzt","Sal","Çar","Per","Cum","Cmt","Paz"].map(w=>`<span>${w}</span>`).join("")}</div><div class="cg">${[...Array(n)].map((_,i)=>{const g=plus(f,i),M=A1.filter(q=>q.g===g),dis=g.slice(0,7)!==ay;
-    return dis?`<div class="cd x"><b>${day(g).getDate()}</b></div>`:`<button class="cd ${M.length?"m":""} ${g===today?"now":""}" data-a="macgun" data-v="${g}" aria-label="${fmt(g,{day:"numeric",month:"long"})}, ${M.length?M.length+" maç":"maç ekle"}"><b>${day(g).getDate()}</b>${M.slice(0,3).map(q=>`<span><i>${esc(q.x.s||"")}</i> ${esc(macTk(q))}<em>${esc(q.x.n)}</em></span>`).join("")}${M.length>3?`<span>+${M.length-3}</span>`:""}</button>`}).join("")}</div></div>
-  ${A1.length?`<div class="ml">${A1.map(q=>`<button class="mm" data-a="macopen" data-v="${esc(q.x.id)}"><span class="d">${day(q.g).getDate()}<small>${fmt(q.g,{weekday:"short"})}</small></span><span><strong>${esc(q.x.n||"Rakip yazılmadı")}</strong><small>${esc([macTk(q),q.x.y].filter(Boolean).join(", "))}</small></span><b>${esc(q.x.s||"–")}</b></button>`).join("")}</div>`:""}`;
+    return dis?`<div class="cd x"><b>${day(g).getDate()}</b></div>`:`<button class="cd ${M.length?"m":""} ${M.length&&M.every(q=>macEv(q.x)==="D")?"dp":""} ${g===today?"now":""}" data-a="macgun" data-v="${g}" aria-label="${fmt(g,{day:"numeric",month:"long"})}, ${M.length?M.length+" maç":"maç ekle"}"><b>${day(g).getDate()}</b>${M.slice(0,3).map(q=>`<span><i>${esc(q.x.s||"")}</i> ${esc(macTk(q))}<em>${esc(q.x.n)}</em></span>`).join("")}${M.length>3?`<span>+${M.length-3}</span>`:""}</button>`}).join("")}</div></div>
+  <p class="mlj"><span><s></s>Ev sahibi</span><span><s class="dp"></s>Deplasman</span></p>
+  ${A1.length?`<div class="ml">${A1.map(q=>macKart(q,"",esc(fmt(q.g,{day:"numeric",month:"long",weekday:"long"})))).join("")}</div>`:""}`;
 }
 function macForm(q,g0){
   if(!S.takim.size){toast("Önce bir takım ekle.");return go("tkm")}
@@ -960,11 +977,11 @@ function macForm(q,g0){
   <label>Takım<select id="m-t">${teams().map(t=>`<option value="${esc(t.id)}" ${t.id===t0?"selected":""}>${esc(t.n)}</option>`).join("")}</select></label>
   <label>Rakip<input id="m-n" maxlength="80" value="${esc(x?.n||"")}" autocomplete="off"></label>
   <div class="two"><label>Tarih<input id="m-g" type="date" min="${BAS}" value="${esc(q?.g||g0||"")}"></label><label>Saat<input id="m-s" type="time" value="${esc(x?.s||"")}"></label></div>
-  <label>Salon (isteğe bağlı)<input id="m-y" maxlength="60" value="${esc(x?.y||"")}" autocomplete="off"></label><p class="err" id="m-e" aria-live="polite"></p><button class="cta" id="m-ok">Kaydet</button>${q?`<button type="button" class="bad" id="m-d">Maçı sil</button>`:""}</form>`;
+  <label>Ev sahibi / Deplasman<select id="m-ev"><option value="">Belli değil</option><option value="E" ${x&&macEv(x)==="E"?"selected":""}>Ev sahibi</option><option value="D" ${x&&macEv(x)==="D"?"selected":""}>Deplasman</option></select></label><label>Salon (isteğe bağlı)<input id="m-y" maxlength="60" value="${esc(x?macSalon(x):"")}" autocomplete="off"></label><p class="err" id="m-e" aria-live="polite"></p><button class="cta" id="m-ok">Kaydet</button>${q?`<button type="button" class="bad" id="m-d">Maçı sil</button>`:""}</form>`;
   const E1=m=>$("#m-e").textContent=m;$("#mf").oninput=()=>E1("");
   $("#mf").onsubmit=e=>{e.preventDefault();const g=$("#m-g").value,n=$("#m-n").value.trim(),s=$("#m-s").value,t=$("#m-t").value;
     if(!n)return E1("Rakibi yaz.");if(!g)return E1("Maçın tarihini seç.");if(g<BAS)return E1("Takvim 4 Ocak 2027 Pazartesi başlıyor. O günden sonrasını seç.");
-    busy($("#m-ok"),async()=>{const h=monday(g),o={id:x?.id||uid(),g:Math.round((day(g)-day(h))/864e5),t:"mac",s,b:x?.b&&s&&x.b>s?x.b:"",n,y:$("#m-y").value.trim(),...(x?.f?{f:x.f,fo:x.fo}:{})};
+    busy($("#m-ok"),async()=>{const h=monday(g),o={id:x?.id||uid(),g:Math.round((day(g)-day(h))/864e5),t:"mac",s,b:x?.b&&s&&x.b>s?x.b:"",n,y:$("#m-y").value.trim(),ev:$("#m-ev").value,...(x?.f?{f:x.f,fo:x.fo}:{})};
       await putProg(t,h,[...prog(t,h).filter(y=>y.id!==o.id),o]);if(q&&(q.t!==t||q.h!==h))await putProg(q.t,q.h,prog(q.t,q.h).filter(y=>y.id!==x.id));
       mem.set("antd-tid",t);if(U.mtm&&U.mtm!==t)U.mtm="";U.mg=g.slice(0,8)+"01";$("#fm").close();render();toast("Maç kaydedildi.")},E1)};
   if(q)$("#m-d").onclick=async()=>{const old=prog(q.t,q.h);try{await putProg(q.t,q.h,old.filter(y=>y.id!==x.id));$("#fm").close();render();undoP(q.t,q.h,old,"Maç silindi.")}catch(e){E1(why(e))}};
