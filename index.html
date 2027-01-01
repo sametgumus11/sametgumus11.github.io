@@ -43,6 +43,7 @@ label{display:block;font-size:14px;font-weight:500;color:var(--mut)}label>input,
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .mut{color:var(--mut)}.sm{font-size:14px}.err{color:var(--bad);font-size:15px;min-height:1.4em}
 .chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px}.chips button{flex:none;border-radius:22px}
+.mk{display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) 1.5fr;gap:6px;width:100%;padding:6px;border-radius:12px;background:#d6e6f7}.mk button{min-height:48px;padding:0 4px;border:0;font-size:18px;font-weight:700}.mk [data-v=p]{font-size:15px;font-weight:600}.mk.s{grid-template-columns:repeat(5,minmax(0,1fr));padding:0;background:none}.mk.s button{border:1px solid var(--line)}.mk.s [aria-pressed=true]{background:var(--blue);color:#fff;border-color:transparent}#e-ob[aria-expanded=true]{background:var(--blue);color:#fff;border-color:transparent}
 .chips button[aria-pressed=true],.seg button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:transparent}
 .empty{display:grid;gap:14px;justify-items:start;padding:28px 22px;border-radius:10px;background:var(--soft)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -248,13 +249,14 @@ main{max-width:1180px;margin:0 auto;padding:22px 16px 48px}
     <button class="sq" data-a="undo" id="e-undo" aria-label="Geri al"><svg class="ic" viewBox="0 0 24 24"><path d="M9 14L4 9L9 4M4 9H14A6 6 0 0 1 14 21H10"/></svg></button><button class="sq" data-a="redo" id="e-redo" aria-label="Yinele"><svg class="ic" viewBox="0 0 24 24"><path d="M15 14L20 9L15 4M20 9H10A6 6 0 0 0 10 21H14"/></svg></button><button data-a="backplan" id="e-bk" hidden>Geri</button><button data-a="play">Oynat</button><button class="cta" data-a="save" id="e-save">Kaydet</button></div></div>
   <div class="edL">
     <div class="seg" id="e-tools"></div>
-    <div class="chips" style="width:100%"><button data-a="six">6'lı dizilim</button><button data-a="add" data-v="p">+ Oyuncu</button><button data-a="add" data-v="b">+ Top</button><button data-a="add" data-v="c">+ Antrenör</button><button data-a="add" data-v="x">+ Kasa</button><button data-a="add" data-v="o">+ Rakip</button><button data-a="add" data-v="k">+ Koni</button></div>
+    <div class="chips" style="width:100%"><button data-a="six">6'lı dizilim</button><button data-a="mkac" id="e-ob" aria-expanded="false" aria-controls="e-mk">+ Oyuncu</button><button data-a="add" data-v="b">+ Top</button><button data-a="add" data-v="c">+ Antrenör</button><button data-a="add" data-v="x">+ Kasa</button><button data-a="add" data-v="o">+ Rakip</button><button data-a="add" data-v="k">+ Koni</button></div>
+    <div class="mk" id="e-mk" role="group" aria-label="Hangi mevki eklensin?" hidden></div>
     <div class="stage"><svg id="ed" role="application" aria-label="Voleybol sahası çizim alanı"></svg><div class="steps" id="e-steps" aria-label="Adımlar"></div></div>
     <div class="chips" id="e-ks" style="max-width:100%" hidden></div>
     <p class="sm mut" id="e-hint" style="text-align:center"></p>
   </div>
   <div class="edR">
-    <div class="box" id="e-sel" hidden><div class="row"><label class="grow">Üzerindeki yazı<input id="e-lab" maxlength="3" autocomplete="off"></label></div>
+    <div class="box" id="e-sel" hidden><div class="row"><label class="grow">Üzerindeki yazı<input id="e-lab" maxlength="3" autocomplete="off"></label></div><div class="mk s" id="e-mks" role="group" aria-label="Mevki seç" hidden></div>
       <div class="row"><button data-a="delpath">Bu adımdaki oku sil</button><button class="bad" data-a="delitem">Sahadan çıkar</button></div></div>
     <div class="box"><div class="row sp"><b id="e-stt"></b><button class="txt bad" data-a="delstep" id="e-dels">Adımı sil</button></div>
       <label>Bu adımda ne oluyor?<input id="e-snote" maxlength="80" placeholder="Örneğin: 6 numara manşet alır" autocomplete="off"></label>
@@ -1377,7 +1379,7 @@ function rCiz(all=true){
   if(!all)return;
   $("#e-bk").hidden=!E.link;$("#e-save").textContent=E.link?"Plana ekle":"Kaydet";$("#e-title").textContent=E.link?"Plan için çizim":S.drill.has(d.id)?"Çizimi düzenle":"Yeni çizim";
   $("#e-tools").innerHTML=[["move","Taşı"],["run","Koşu çiz"],["ball","Top çiz"],["del","Sil"],...(E.foto?[["foto","Hizala"]]:[])].map(t=>chip("tool",t[0],E.tool,t[1])).join("");
-  kasaBar();$("#e-hint").textContent=E.tool==="move"&&d.items.some(x=>x.k==="x")?"Oyuncuyu ya da antrenörü kasanın üstüne bırak, kasaya çıkar. Kasayı kenarından tutup sürükle.":HINT[E.tool];
+  mkBar();kasaBar();$("#e-hint").textContent=E.tool==="move"&&d.items.some(x=>x.k==="x")?"Oyuncuyu ya da antrenörü kasanın üstüne bırak, kasaya çıkar. Kasayı kenarından tutup sürükle.":HINT[E.tool];
   $("#e-undo").disabled=!E.his.length;$("#e-redo").disabled=!E.fut.length;
   const sel=d.items.find(x=>x.id===E.sel);$("#e-sel").hidden=!sel||sel.k==="x";if(sel&&document.activeElement!==$("#e-lab"))$("#e-lab").value=sel.t;$("#e-lab").disabled=!sel||"bkx".includes(sel.k);
   $("#e-steps").innerHTML="<span>Adım</span>"+d.steps.map((_,i)=>`<button data-a="step" data-v="${i}" aria-label="${i+1}. adım" aria-pressed="${i===E.i}" ${i===E.i?'class="cta"':""}>${i+1}</button>`).join("")+`<button data-a="addstep" aria-label="Sonraki adımı ekle">+</button>`;$("#e-stt").textContent=`${E.i+1}. adım`;
@@ -1445,9 +1447,20 @@ function erase(p){const x=near(p,()=>true,11);if(x)return delItem(x.id);
   if(b){push();delete E.d.steps[E.i].m[b];rCiz()}}
 const densify=s=>{const p=dense(s),c=cum(p),r=[];for(let i=0;i<=40;i++)r.push(along(p,c,i/40));return r};
 const ZONE={1:[75,155],6:[45,165],5:[15,155],4:[15,108],3:[45,108],2:[75,108]};
+/* mevki kısaltmaları: pasör, pasör çaprazı, smaçör, orta oyuncu, libero. Her biri sahada alıştığı boş yere konur */
+const MK={S:["Pasör",1,2,3],O:["Pasör çaprazı",2,1],OH:["Smaçör",4,6,5],MB:["Orta oyuncu",3,6],L:["Libero",5,6]},
+  dolu=(z,f)=>E.d.items.some(q=>q.k==="p"&&f(q)&&dist(posAt(E.d,q.id,E.i),ZONE[z])<11),mkDolu=z=>dolu(z,q=>Object.hasOwn(MK,q.t));
+let MKA=false;
+function mkBar(){
+  $("#e-ob").setAttribute("aria-expanded",MKA);$("#e-mk").hidden=!MKA;
+  const s=E.d.items.find(x=>x.id===E.sel),b=$("#e-mks");b.hidden=!s||!"po".includes(s.k);if(!b.hidden)b.querySelectorAll("button").forEach(e=>e.setAttribute("aria-pressed",e.dataset.v===s.t))}
+$("#e-mk").innerHTML=Object.entries(MK).map(([k,[n]])=>`<button data-a="add" data-v="${k}" aria-label="${k}, ${n.toLocaleLowerCase("tr-TR")} ekle">${k}</button>`).join("")+`<button data-a="add" data-v="p">Numara</button>`;
+$("#e-mks").innerHTML=Object.entries(MK).map(([k,[n]])=>`<button data-a="mklab" data-v="${k}" aria-label="${k}, ${n.toLocaleLowerCase("tr-TR")}">${k}</button>`).join("");
 function addItem(k){
+  const mk=Object.hasOwn(MK,k)?k:"";if(mk)k="p";
   push();const d=E.d,n=d.items.filter(x=>x.k===k).length;let x,y,t="";
-  if(k==="p"||k==="o"){const no=[1,2,3,4,5,6].find(i=>!d.items.some(q=>q.k===k&&q.t===String(i)));
+  if(mk){const z=[...MK[mk].slice(1),1,6,5,4,3,2].find(z=>!dolu(z,()=>true));t=mk;if(z)[x,y]=ZONE[z];else{x=-12;y=110+(n%7)*12}}
+  else if(k==="p"||k==="o"){const no=[1,2,3,4,5,6].find(i=>!d.items.some(q=>q.k===k&&q.t===String(i))&&(k==="o"||!mkDolu(i)));
     if(no){[x,y]=ZONE[no];t=String(no);if(k==="o"){x=90-x;y=d.half?82:180-y}}else{x=-12;y=(k==="p"?110:20)+(n%7)*12;t=k==="p"?String(n+1):"R"}}
   else if(k==="c"){x=45+n*18;y=99;t="A"}else if(k==="b"){x=56+n*11;y=130}else if(k==="x"){[x,y]=[[45,74],[16,74],[74,74],[45,106],[16,106],[74,106]][n%6];if(d.half)y=106}else{x=20+(n%5)*14;y=135}
   const o={id:uid(),k,t,x:Math.min(104,x),y};d.items.push(o);E.sel=k==="x"?o.id:null;if(E.tool==="del"||k==="x")E.tool="move";rCiz();return o;
@@ -1705,8 +1718,8 @@ const A={
   dtosess:async v=>{const d=S.drill.get(v),L=trainings(monday(nowG())).filter(q=>q.x.t==="antrenman"&&!FIT(q.x)).slice(0,14);$("#pl").close();if(!L.length){toast("Önce haftalık programa antrenman ekle.");return go("gun")}
     const q=await choose("Hangi antrenmana?",d.ad,L.map(q=>({t:[fmt(q.g,{day:"numeric",month:"short",weekday:"short"}),q.x.s,S.takim.get(q.t).n].filter(Boolean).join(", "),v:q})));if(!q)return;
     const c=contOf(q.t,q.g,q.x),a=c?{...clone(c),p:q.x.id}:{id:uid(),g:q.g,s:q.x.s,b:q.x.b,tid:q.t,items:[],not:"",p:q.x.id};a.items.push(snap(d));planEdit(a,true)},
-  tool:v=>{E.tool=v;if(v!=="move")E.sel=null;rCiz()},add:addItem,
-  six:()=>{push();for(const n of [1,6,5,4,3,2])if(!E.d.items.some(x=>x.k==="p"&&x.t===String(n)))E.d.items.push({id:uid(),k:"p",t:String(n),x:ZONE[n][0],y:ZONE[n][1]});rCiz()},
+  tool:v=>{E.tool=v;if(v!=="move")E.sel=null;rCiz()},add:addItem,mkac:()=>{MKA=!MKA;mkBar()},mklab:v=>{const x=E.d.items.find(q=>q.id===E.sel);if(!x||x.t===v)return;push();x.t=v;rCiz()},
+  six:()=>{push();for(const n of [1,6,5,4,3,2])if(!E.d.items.some(x=>x.k==="p"&&x.t===String(n))&&!mkDolu(n))E.d.items.push({id:uid(),k:"p",t:String(n),x:ZONE[n][0],y:ZONE[n][1]});rCiz()},
   undo:()=>back(E.his,E.fut),redo:()=>back(E.fut,E.his),
   play:()=>E.d.items.length?detail({...clone(E.d),id:"onizleme"}):toast("Önce sahaya oyuncu ve top ekle."),save:saveDraw,
   ksust:v=>{const k=E.d.items.find(x=>x.id===$("#e-ks").dataset.k),c=v==="c"&&E.d.items.find(x=>x.k==="c"&&!kasada(x));if(c){push();setPos(c.id,[k.x,k.y])}else{const o=addItem(v);o.x=k.x;o.y=k.y}E.sel=k.id;rCiz()},
